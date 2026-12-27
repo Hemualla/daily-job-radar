@@ -1,6 +1,7 @@
 function setupRadar() {
   const book=SpreadsheetApp.getActiveSpreadsheet();
   const state=PropertiesService.getDocumentProperties();
+  if(JSON.parse(state.getProperty('RADAR_PROFILE_V1')||'null')?.pilot)throw Error('Keep the onboarding pilot separate. Start in a new spreadsheet.');
   jrPreflight(book);
   const existing=JR.tabs.map(n=>book.getSheetByName(n));
   if(state.getProperty('JR_INSTALL')!==book.getId()+JR.version) {
@@ -20,9 +21,19 @@ function setupRadar() {
 }
 function onOpen() {
   SpreadsheetApp.getUi().createMenu('Job Radar')
+    .addItem('Get started','getStarted')
+    .addItem('Complete onboarding','completeOnboarding')
+    .addItem('Import résumé','importRadarResume')
+    .addItem('Edit profile','editRadarProfile')
+    .addItem('Job preferences','jobPreferences')
+    .addItem('Manage skills','manageRadarSkills')
+    .addItem('Manage projects','manageRadarProjects')
+    .addItem('Review extraction and completeness','reviewRadarProfile')
+    .addItem('Profile summary, export or reset','profileTools')
+    .addSeparator()
     .addItem('Copy email for selected job','copyJobEmail')
     .addItem('Track selected job','trackJob')
-    .addItem('Import résumé text','importResume')
+    .addItem('Legacy skill import · Profile B4 only','importResume')
     .addItem('Refresh now','refreshRadar')
     .addItem('Start or resume checks','startRadar')
     .addItem('Import selected employer','importRadarBoard')

@@ -5,7 +5,7 @@ function jrCollectPage(s,cp,records,budget,p,now,commit){
   s.failures=cp.failures||0;
   const cached=!offset&&!a.paged&&cp.success&&!cp.pending&&cp.company===s.company&&
     [...records.values()].filter(j=>j.source===s.key&&(j.cycle===cycle-1||j.cycle===cycle));
-  const profileKey=jrFingerprint(JSON.stringify(p?[p.locations,p.groups,p.exclude,p.genericRemote]:[]));
+  const profileKey=jrFingerprint(JSON.stringify(p?[p.locations,p.groups,p.exclude,p.excludedLocations,p.genericRemote]:[]));
   const conditional=cached&&profileKey===cp.profileKey&&cached.length===cp.count&&!cached.some(j=>j.cycle===cycle||j.archived||j.detailUntil<=now);
   const response=jrGet(a.url(s.slug,offset),s,budget,conditional?cp.etag:null,false);
   const fingerprint=response.unchanged?cp.fingerprint:jrFingerprint(response.text);

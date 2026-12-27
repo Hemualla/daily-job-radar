@@ -117,7 +117,13 @@ function jrSummary(book,result,now){
   }
   dash.getRange('A1:D25').clearContent();
   jrBar(dash,1,['DAILY JOB RADAR · IST','Today','All matches','Listing emails']);
-  const data=[['All domains',result.today.length,result.rows.length,emails],...counts.values()];
+  // Stay inside the existing Overview area, even with many enabled profile domains.
+  const groups=[...counts.values()];
+  if(groups.length>16){
+    const rest=groups.splice(15);
+    groups.push(['Other domains',...[1,2,3].map(i=>rest.reduce((total,r)=>total+r[i],0))]);
+  }
+  const data=[['All domains',result.today.length,result.rows.length,emails],...groups];
   dash.getRange(2,1,data.length,4).setValues(data);
   dash.getRange('A19:B23').setValues([['Last scan · IST',jrStamp(now)],['Source issues',result.errors],['FreeHire rows retained',fh],['Tracked links',stages.size],['Follow-ups due',due]]);
   dash.getRange('A19:B23').setBackground(JR.paper);

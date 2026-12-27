@@ -133,6 +133,7 @@ function jrScan(timed){
       const settings=jrReadOutreach(book);
       p.strict=/^yes$/i.test(profile.getRange('B31').getDisplayValue());
       p.projects=settings.projects;
+      radarApply_(p,settings);
       budget.reads+=10;
       const reg=jrReadRegistry(book,options,budget);
       budget.legacy=jrReadCache(book.getSheetByName('All matches'));

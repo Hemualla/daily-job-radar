@@ -173,7 +173,8 @@ function spreadsheet(){
     }
     const key=(i,j)=>(i+r)+':'+(j+col);
     const getValues=()=>Array.from({length:h},(_,i)=>Array.from({length:w},(_,j)=>cells.get(key(i,j))??''));
-    const range=chain({getValues,getDisplayValues:getValues,getDisplayValue:()=>getValues()[0][0],
+    const range=chain({getValues,getDisplayValues:getValues,getFormulas:()=>getValues().map(row=>row.map(()=>'')),
+      clearContent:()=>{for(let i=0;i<h;i++)for(let j=0;j<w;j++)cells.delete(key(i,j));return range;},getDisplayValue:()=>getValues()[0][0],
       setValue:v=>{cells.set(key(0,0),v);return range;},
       setValues:rows=>{
         assert.equal(rows.length,h);
@@ -285,4 +286,81 @@ test('a data-only commit cannot reuse a pre-interruption validator',()=>{
  c.respond({jobs:[gh]},200,{ETag:'v1'});
  c.jrCollectPage(s,cp,records,c.budget(),null,now+2,()=>{});
  assert.equal(c.req.headers['If-None-Match'],undefined);assert.equal(records.get('gh:x|2').description,'SQL');
+});
+test('isolated pilot, resume draft, approval, concurrency, rollback, private reset and isolation',()=>{
+ const a=spreadsheet(),b=spreadsheet();
+ a.radarStore_(true,true);b.radarStore_(true,true);
+ const p=a.loadRadarProfile().profile;
+ p.personal.fullName='=IMPORTDATA("example")';
+ p.domains[0].enabled=true;p.useForDiscovery=true;
+ p.preferences.countries={value:'Australia, India',rule:'Preferred'};
+ const draft=a.changeRadarProfile('draft',0,p,6,false);
+ assert.equal(draft.draft,true);assert.equal(a.loadRadarProfile().step,6);
+ assert.equal(b.loadRadarProfile().profile.personal.fullName,undefined);
+ assert.throws(()=>a.changeRadarProfile('confirm',1,p,0,false),/confirmation/);
+ const first=a.changeRadarProfile('confirm',1,p,0,true);
+ assert.equal(first.version,1);assert.equal(first.profile.useForDiscovery,false);
+ assert.equal(first.profile.personal._.fullName.verified,true);
+ assert.equal(a.sheets.get('Private profile').getRange(2,2).getDisplayValue()[0],'~');
+ assert.throws(()=>a.changeRadarProfile('draft',1,p,1),/changed/);
+ p.personal.fullName='Different Example';
+ const second=a.changeRadarProfile('confirm',2,p,0,true);
+ assert.equal(second.version,2);
+ assert.equal(a.changeRadarProfile('rollback',3,null,0,true).profile.personal.fullName[0],'=');
+ assert.throws(()=>a.changeRadarProfile('reset',4,null,0,true),/confirmation/);
+ a.changeRadarProfile('reset',4,null,0,'RESET');
+ assert.equal(a.loadRadarProfile().version,0);
+ assert.equal(a.sheets.get('Private profile').getLastRow(),1);assert.equal(a.triggers.length,0);
+});
+test('legacy preview, opt-in runtime overlay and reset leave user cells intact',()=>{
+ const a=spreadsheet();a.setupRadar();
+ const track=a.sheets.get('Applications').getRange('G2');track.setValue('Owner notes');
+ const legacy=a.sheets.get('Profile').getRange('B4');legacy.setValue('SQL');
+ assert.throws(()=>a.radarStore_(true,true),/blank/);
+ const imported=a.previewLegacyRadar();assert.equal(imported.skills[0].skill,'SQL');
+ const p=a.loadRadarProfile().profile,settings={confirmed:true};
+ p.skills=[{skill:'Python'}];p.preferences.countries={value:'Australia',rule:'Mandatory'};
+ p.domains[0].enabled=true;p.domains[0].excluded='architect';
+ const profile={skills:['SQL']};
+ a.changeRadarProfile('confirm',0,p,0,true);a.radarApply_(profile,settings);
+ assert.equal(profile.skills[0],'SQL');
+ p.useForDiscovery=true;
+ a.changeRadarProfile('confirm',1,p,0,true);a.radarApply_(profile,settings);
+ assert.equal(profile.skills[0][0],'Python');assert.equal(settings.confirmed,false);
+ assert.equal(profile.locations[0].trim(),'australia');
+ assert.equal(a.jrGroup('Data Engineer Architect','Australia',false,{...profile,exclude:[]}),null);
+ a.changeRadarProfile('reset',2,null,0,'RESET');
+ assert.equal(track.getDisplayValue(),'Owner notes');assert.equal(legacy.getDisplayValue(),'SQL');
+});
+test('failed replacement and incomplete writes never replace verified data',()=>{
+ const a=spreadsheet();a.radarStore_(true,true);
+ const p=a.loadRadarProfile().profile;p.domains[0].enabled=true;p.personal.fullName='First Example';
+ a.changeRadarProfile('confirm',0,p,0,true);
+ assert.throws(()=>a.changeRadarProfile('confirm',1,{schema:99},0,true));
+ p.personal.fullName='New Example';
+ const original=a.SpreadsheetApp.flush;
+ a.SpreadsheetApp.flush=()=>{throw Error('mock write failure');};
+ assert.throws(()=>a.changeRadarProfile('confirm',1,p,0,true));
+ a.SpreadsheetApp.flush=original;
+ assert.equal(a.loadRadarProfile().profile.personal.fullName,'First Example');
+ assert.equal(a.loadRadarProfile().revision,1);
+});
+test('sheet-only starter requires confirmation and preserves unrelated cells',()=>{
+ const a=spreadsheet();a.prepareProfileForm();
+ const sheet=a.sheets.get('Profile starter');
+ sheet.getRange(1,2,7,1).setValues(['Test','Pune','Python','Pune','2027','Data','ETL'].map(v=>[v]));
+ assert.throws(()=>a.saveProfileForm(),/CONFIRM/);sheet.getRange('B8').setValue('CONFIRM');
+ assert.equal(a.saveProfileForm().profile.skills[0].skill,'Python');assert.throws(()=>a.saveProfileForm());
+ sheet.getRange('C9').setValue('Unrelated');
+ a.changeRadarProfile('reset',1,null,0,'RESET');
+ assert.equal(sheet.getRange('B1').getDisplayValue(),'');assert.equal(sheet.getRange('C9').getDisplayValue(),'Unrelated');
+});
+test('onboarding pilot opens only its isolated sheet and does not enable the engine',()=>{
+ const a=spreadsheet();let html;
+ a.HtmlService={createHtmlOutput:s=>{html=s;return {setWidth(){return this;},setHeight(){return this;}};}};
+ a.runOnboardingPilot();a.runOnboardingPilot();
+ assert.match(html,/Private to this spreadsheet/);assert.equal(a.sheets.size,1);
+ assert.equal(a.triggers.length,0);assert.throws(()=>a.setupRadar(),/separate/);
+ const b=spreadsheet();b.book.insertSheet('Notes').getRange('A1').setValue('Unrelated');
+ assert.throws(()=>b.runOnboardingPilot(),/blank/);assert.equal(b.sheets.size,1);
 });

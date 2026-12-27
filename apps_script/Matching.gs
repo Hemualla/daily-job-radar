@@ -1,7 +1,7 @@
 function jrGroup(title,location,remote,p) {
   const t=jrNorm(title),loc=jrNorm(location);
-  if(p.exclude.some(w=>t.includes(w))) return null;
-  const index=p.groups.findIndex(g=>g.keys.some(w=>t.includes(w)));
+  if((p.excludedLocations||[]).some(w=>loc.includes(w))||p.exclude.some(w=>t.includes(w))) return null;
+  const index=p.groups.findIndex(g=>!(g.omit||[]).some(w=>t.includes(w))&&g.keys.some(w=>t.includes(w)));
   if(index<0 || !p.groups[index].enabled)return null;
   const generic=/^(remote|remote only|fully remote|work from home|remote global|global remote|worldwide remote|remote worldwide)$/.test(loc.trim());
   if(p.locations.length && loc.trim() && !p.locations.some(w=>loc.includes(w)) && !(generic && p.genericRemote)) return null;
