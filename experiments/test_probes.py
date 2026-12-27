@@ -13,7 +13,7 @@ class Checks(unittest.TestCase):
             self.assertEqual(count('Intern','India','','',stamp)['today'],expected)
 
     def test_platforms(self):
-        self.assertEqual(sum(len(x[1].split()) for x in boards.values()),24)
+        self.assertEqual(sum(len(x[1].split()) for x in boards.values()),34)
         for kind in boards:
             row = dict(title='Junior',location={'country':'IN'},updated_at=datetime.now(IST).isoformat())
             data = [row] if kind=='lever' else {'content' if kind=='smart' else 'jobs':[row]}
@@ -32,3 +32,37 @@ class Checks(unittest.TestCase):
         search.run()
         stats = output.call_args.args[0]
         self.assertEqual((stats['duplicate'],stats['bengaluru'],stats['rejected_filter']), (1,1,1))
+
+    def test_cohort_is_not_deadline(self):
+        self.assertFalse(count('Intern','India','Apply by January 2027','',None)['explicit_cue'])
+        self.assertTrue(count('Intern','India','Class of 2027','',None)['explicit_cue'])
+
+    def test_workable(self):
+        job = dict(shortcode='demo', title='Software Intern', city='Pune', published_on='2026-12-01',
+                   application_url='https://example.org/demo')
+        result = summarize('workable',dict(jobs=[job,job]))
+        self.assertEqual([result[k] for k in ('rows','duplicate','calendar_only','dated','link','india_junior_tech')],
+                         [1,1,1,0,1,1])
+
+    def test_ashby_secondary(self):
+        job = dict(id='i', title='Developer', secondaryLocations=[dict(location='India')])
+        result = summarize('ashby',dict(jobs=[job,dict(job,isListed=False)]))
+        self.assertEqual((result['unlisted'], result['india_tech']),(1,1))
+
+    def test_country_evidence_independent(self):
+        result = search.signals(dict(title='Intern', countries=['IN'], location='Remote',
+                                     posted_at=datetime.now(IST).isoformat()))
+        self.assertEqual((result['tagged'],result['india_hint'],result['reported_today'],result['today']),(1,0,1,0))
+
+    def test_smart_partial(self):
+        result = summarize('smart',dict(content=[dict(name='Analyst',id='demo')],totalFound=10))
+        self.assertEqual((result['truncated'],result['link'],result['description']), (1,0,0))
+
+    def test_capacity(self):
+        from experiments.cloud_execution.capacity_1b import estimate
+        for n in (50,100,250,500,1000,2500,5000):
+            _,slices,seconds,sweeps,calls,_ = estimate(n)
+            self.assertLessEqual(slices*sweeps,96)
+            self.assertLessEqual(calls,16000)
+            self.assertLessEqual(seconds*sweeps,3600)
+            self.assertLessEqual(estimate(n,1)[3],sweeps)
