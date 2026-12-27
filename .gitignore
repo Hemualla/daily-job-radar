@@ -1,0 +1,10 @@
+.env*
+.clasp.json
+.clasprc.json
+*.pdf
+*.docx
+*.xlsx
+*.csv
+*.log
+node_modules/
+.DS_Store
