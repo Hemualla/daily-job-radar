@@ -2,7 +2,7 @@ const test=require('node:test'),assert=require('node:assert/strict'),vm=require(
 const code=fs.readFileSync(__dirname+'/Code.gs','utf8');
 const ctx=vm.createContext({Utilities:{formatDate:d=>new Date(+d+19800000).toISOString().slice(0,10)}});
 vm.runInContext(code+'\nthis.config=JR;',ctx);
-const {jrSource,jrCollect,jrSkills,jrAnalyze,jrEntry,jrDay,jrSafe,jrRaw,jrPostingContact,jrDraft,jrExperience,jrProfile,jrUnique,jrLine}=ctx;
+const {jrSource,jrSkills,jrAnalyze,jrEntry,jrDay,jrSafe,jrRaw,jrPostingContact,jrDraft,jrExperience,jrProfile,jrUnique,jrLine}=ctx;
 const now=Date.parse('2026-10-02T19:00:00Z'), date=new Date(now).toISOString();
 const p=jrProfile(ctx.config.fields.map(x=>x[1]),ctx.config.domains.map(x=>[true,...x]));
 p.strict=true;
@@ -47,6 +47,22 @@ test('same link and tracked copy collapse while different vacancies survive',()=
  assert.equal(jrUnique([job,{...job,link:job.link+'b'}]).length,2);
 });
 const feeds=['job-boards.greenhouse.io/test','jobs.ashbyhq.com/test','jobs.lever.co/test','careers.smartrecruiters.com/Test','freehire.me/api/v1/agent/jobs/search'].map((url,i)=>[true,'Demo'+i,'https://'+url]);
+// Exercise the same production page collector and result projection without Sheet I/O.
+function jrCollect(profile,feeds,cache,time,until){
+ const reg=ctx.jrRegistry(feeds,[],'all',true), records=new Map(),health=new Map();
+ const budget=ctx.jrBudget(until,45,10);
+ for(const s of reg.sources){
+   let cp={key:s.key};
+   try{
+     do{
+       cp=ctx.jrCollectPage(s,cp,records,budget,profile,time,(_,next)=>health.set(s.key,next));
+     }while(cp.offset);
+   }catch(e){health.set(s.key,{failures:1});}
+ }
+ const result=ctx.jrResults(reg,records,health,profile,cache,time);
+ result.reportedToday=result.rows.filter(j=>jrDay({published:j.published||j.reported},time));
+ return result;
+}
 function collect(mock,cache=new Map()){
  ctx.UrlFetchApp={fetchAll:requests=>requests.map(({url})=>{
    const d=mock(url);return {getResponseCode:()=>d?200:503,getContentText:()=>JSON.stringify(d)};
@@ -63,7 +79,7 @@ test('end to end feed parsing, detail requests, stale cache and optional source'
    if(url.endsWith('/42'))return {jobAd:{sections:{a:{text:'SQL required'}}}};
    return {content:[{id:42,name:title,location:{country:'IN'},releasedDate:date}]};
  });
- assert.equal(r.good,5);assert.equal(r.rows.length,5);assert.equal(r.today.length,4);
+ assert.equal(r.good,5);assert.equal(r.rows.length,5);assert.equal(r.reportedToday.length,4);assert.equal(r.today.length,3);
  assert.equal(r.rows.find(x=>x.platform==='SmartRecruiters').skills,'SQL');
  assert.equal(r.rows.find(x=>x.platform==='FreeHire').contact.mail,'jobs@example.org');
  const stale=collect(()=>null,new Map(r.rows.map(x=>[x.key,x])));
@@ -95,7 +111,7 @@ test('partial search pagination, rejected filters and bad JSON',()=>{
    return jrCollect(p,feed,new Map(),now,Date.now()+30000);
  }
  const r=scan(url=>JSON.stringify({data:Array.from({length:url.endsWith('=100')?1:100},(_,i)=>({title:job.title,company:'X',public_slug:'x'+i+url.slice(-3),countries:['in'],posted_at:date}))}));
- assert.equal(r.today.length,101);
+ assert.equal(r.reportedToday.length,101);assert.equal(r.today.length,0);
  assert.equal(scan(()=>JSON.stringify({data:[],meta:{ignored_params:['countries']}})).errors,1);
  assert.equal(scan(()=>'<html>').errors,1);
 });
