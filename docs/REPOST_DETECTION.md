@@ -1,0 +1,5 @@
+# Historical evidence
+
+New records start with first, seen, verified and a new event. Unchanged observations refresh timestamps without adding events. A changed normalized signature marks modification. A later valid publication for the same key increments repost count once and records the prior publication. A provider correction can resemble a repost. A changed description preserves its prior fingerprint. No edit timestamp alone creates a repost.
+
+One complete missing generation marks a record stale. Two distinct complete missing generations mark it removed. A failed or unfinished page cannot supply a missing generation. Deadline expiry and explicit closure are separate evidence. Return of an inactive identity records reopening. A new ID matching a removed posting on the same board by company, title, location and description fingerprint gets a possible repost link. That match stays separate. The latest 12 transitions persist with time, event, publication and fingerprint. Empty or incomplete evidence cannot reliably connect a new ID to an earlier opening.

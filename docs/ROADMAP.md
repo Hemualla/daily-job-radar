@@ -1,7 +1,7 @@
 # Roadmap
 
-Phase 0 covers cloud setup, baseline review, upstream analysis and documentation. Phase 1 covers isolated feasibility only. Finish live verification when access permits. See PROGRESS.md.
+Phases 0, 1 and 1B established the baseline, feasibility and one scheduled observation. Phase 2 produced the [discovery engine](PHASE_2_IMPLEMENTATION.md) on a separate development branch.
 
-**Phase 2 proposal, not authorized**: establish normalized listing identity, original date evidence, partial-page status, bounded per-host retry and durable checkpoints for existing adapters. Test replays, quota stops, aliases and failure recovery against synthetic fixtures and permitted live samples before scaling. Preserve private dashboard, manual tracker and copy-only outreach. No mass registry import.
+Next operational gate is an owner-authorized [isolated Google pilot](INSTALLATION.md). Measure execution, completeness, errors and quota costs. Require separate approval for deployment and any schedules. Before expansion review a week of sustained evidence, recovery and capacity.
 
-Later decisions depend on evidence for India hiring, authorization, model-free eligibility improvements and per-user installation. Never automate submission or sending.
+Phase 3 remains unstarted and requires explicit authorization. Applications and outreach stay manual.

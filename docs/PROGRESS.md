@@ -1,3 +1,13 @@
+# Phase 2 implementation handoff · 27 December 2026 IST
+
+Development branch development/phase-2-job-engine based on completed Phase 1B. [Implementation](PHASE_2_IMPLEMENTATION.md), [test evidence](PHASE_2_TEST_REPORT.md) and [pilot instructions](INSTALLATION.md) are ready. Owner one-shot evidence recorded. Verified 24 public reads and 50 offline tests. Pilot execution, authorized deployment and sustained validation are pending. No private changes or trigger activation. Stop before Phase 3.
+
+---
+
+# Phase 2 authorized · job discovery only
+
+Based on 667b344. Do not deploy, enable schedules or start Phase 3. Earlier scope holds are historical.
+
 # Phase 1B handoff · 27 December 2026 IST
 
 **Stop before Phase 2.** Branch development/phase-0-1 at baseline 8ddca18 after bd31880. Phase 1B experiment commit a6ef271. See git log for the documentation commit. Production unchanged.

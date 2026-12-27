@@ -1,3 +1,9 @@
+# Phase 2 · 27 December 2026 IST
+
+Authorized job discovery only. The historical scope holds below have been superseded. Keep one generated installation file and maintain modules in apps_script. Replace transient collection with ordered page commits and conservative removal evidence. Preserve the old install key and editable tabs. Owner activation is separate. Use direct providers first, restrict FreeHire to explicit personal use and keep tests independent of live calls. Require observed Google performance before scaling.
+
+---
+
 # Phase 1B · 27 December 2026
 
 Preserve the original implementation. Use direct feeds first and keep FreeHire optional for the individual. Separate literal dates, first publication, release, last publication and reported dates. Prioritize 20 supported employers for a future measured pilot. Require owner-authorized Google evidence before claiming cloud readiness. Phase 2 remains unauthorized.

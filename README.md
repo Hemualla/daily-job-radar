@@ -1,18 +1,24 @@
 # Daily Job Radar V2
 
-A personal job-search assistant for Google Sheets. It checks public feeds hourly in Google Apps Script, groups jobs by domain, highlights eligibility and prepares emails for manual review. Your computer can be off. It never submits an application, reads Gmail or sends messages.
+A personal job-search assistant for Google Sheets. It checks public feeds on demand or on an owner-enabled schedule in Google Apps Script, groups jobs by domain, highlights eligibility and prepares emails for manual review. Your computer can be off. It never submits an application, reads Gmail or sends messages.
 
-## Install once per person
+## Phase 2 · V2.2.0
+
+[Installation and migration](docs/INSTALLATION.md) · [Architecture](docs/PHASE_2_IMPLEMENTATION.md) · [Test results](docs/PHASE_2_TEST_REPORT.md) · [Known limitations](docs/KNOWN_LIMITATIONS.md)
+
+The isolated Google pilot is ready for owner testing. In a new blank private Sheet use the single [Code.gs](Code.gs) file and run **runRadarPilot** only. It measures 20 first pages, supports continuation and creates no schedule. Production deployment and Google capacity validation remain pending.
+
+## Future installation in a separate private document
 
 1. On desktop, open [a new private Google Sheet](https://sheets.new). Choose **Extensions → Apps Script**.
 2. Open [Code.gs](Code.gs) in GitHub and click **Copy raw file**. Replace the entire default script with that code. Save.
 3. In the function dropdown, select **setupRadar** and click **Run**. Review the permissions for this spreadsheet, scheduled triggers, the dialog and external job feeds. Only authorize code you trust. No card, API token or paid service is required.
-4. When the first scan finishes, reload the Sheet. Open **Job Radar → Import résumé text** or edit **Profile B4** directly. Paste plain text only. Import replaces the skill list with recognized terms and switches off skill claims until you confirm them. Check for omissions and false matches. The script does not save your full résumé.
+4. When setup finishes, reload the Sheet. Open **Job Radar → Import résumé text** or edit **Profile B4** directly. Paste plain text only. Import replaces the skill list with recognized terms and switches off skill claims until you confirm them. Check for omissions and false matches. The script does not save your full résumé.
 5. In **Profile**, edit location, exclusions, batch, experience and enabled domains. Defaults are examples for Indian graduates. Set B31 to No to review clear mismatches instead of hiding them.
 6. In **Outreach**, fill your name, introduction, portfolio and one true project example per domain. Enable B5 only after verifying your skills. Select **Job Radar → Refresh now**.
-7. Check **Overview**, **Sources** and **Scan log**. Confirm a second successful scan after the hourly trigger runs. Use **Pause checks** or **Start hourly checks** from the menu.
+7. Check **Overview**, **Sources** and **Scan log**. Setup leaves schedules paused. Check **System health** and **Runtime statistics**. Only after deployment approval, use **Start or resume checks**. Use **Pause checks** for manual operation or **Emergency stop** to block both modes.
 
-Existing V1 users can back up their Sheet, replace the same script and rerun setupRadar. Keep the original tabs and leave Profile row 31 and the new tab names available. Setup restarts the hourly trigger. Share the code with friends. Keep populated spreadsheets, hidden columns and contact records private.
+Back up existing installations and follow the [migration guide](docs/INSTALLATION.md) before changing the bound script. Keep populated spreadsheets, hidden columns and contact records private.
 
 ## Daily use
 
@@ -24,24 +30,32 @@ Existing V1 users can back up their Sheet, replace the same script and rerun set
 
 ## Sources and limits
 
-New installations enable 42 starter boards. Edit Sources rows 2–61 with a company and its public board URL. Supported patterns include:
+Fresh installs select 20 of 42 starter boards. Use the [registry](docs/EMPLOYER_REGISTRY.md) for additional groups and validated imports. Edit Sources rows 2–61 with a company and its public board URL. Supported patterns include:
 
 - https://job-boards.greenhouse.io/pay2dc
 - https://jobs.ashbyhq.com/sarvam
 - https://jobs.lever.co/acceldata
 - https://careers.smartrecruiters.com/BoschGroup
+- https://apply.workable.com/mercari-india
 
-The optional **FreeHire India** row is disabled. Before enabling it, check [FreeHire's personal-use terms](https://freehire.me/docs/api.md). Do not distribute its feed in a product. No recruiter lookup or API key is used. Only fixed search parameters go to FreeHire. Your profile stays in the bound script and Sheet.
+The optional **FreeHire India** row is disabled and requires a second opt-in in Radar settings B3. Before enabling it, check [FreeHire's personal-use terms](https://freehire.me/docs/api.md). Do not distribute its feed in a product. No recruiter lookup or API key is used. Only fixed search parameters go to FreeHire. Your profile stays in the bound script and Sheet.
 
-To measure coverage, scan once without FreeHire, enable it and refresh. Compare the source's raw match count with retained FreeHire rows in Overview. Inspect those postings for eligible Indian roles and overlapping links. This is a comparison aid, not a validated count of unique openings. Direct links and some exact company/title/location matches are merged. Distinct tracking URLs, different spellings and reposts may survive.
+[Source adapters](docs/SOURCE_ADAPTERS.md) distinguish publication, calendar, reported, creation and modification dates. Cached records stay out of Today. [Duplicate checks](docs/DUPLICATE_DETECTION.md) retain uncertain matches. [History](docs/REPOST_DETECTION.md) distinguishes edits, repost signals and two complete absences. For empty views check Profile, Radar settings, Sources and [Radar health](docs/ERROR_RECOVERY.md).
 
-SmartRecruiters and FreeHire read up to two pages of 100 per scan. SmartRecruiters checks up to 20 matching descriptions. Greenhouse checks up to 24 missing publication dates. Each scan rotates the starting feed, stops starting new fetch batches after roughly 160 seconds and may retain failed-source rows for 24 hours. The script pauses automatic scans after approximately 70 minutes of recorded trigger runtime per IST day. Other scripts, slow responses and [Google quotas](https://developers.google.com/apps-script/guides/services/quotas) can affect availability. Check Sources for errors and disable consistently failing boards. Logs keep the last 500 scans.
-
-No guarantee of full coverage, free-tier continuity or live provider compatibility. No login scraping, paid AI, automatic email or application submission. For an empty Today tab, first check All matches, Profile and Sources.
+The [scheduler](docs/SCHEDULER.md) defaults to 20 page attempts, 10 shared details and 45 calls per execution. A private Sheet and document properties store progress. Quotas and provider availability vary. No billing, paid AI or application automation.
 
 ## Development
 
-Run **node --test test.cjs** on Node 22 or later. Tests use synthetic listings, mocked HTTP and partial Google service stubs. No external dependencies. Real permissions, source availability, trigger timing and Sheets rendering need an authorized installation.
+Edit apps_script modules. Run the offline suite with Node 24 and Python 3.12.
+
+~~~sh
+node build.cjs
+node build.cjs --check
+node --test test.cjs tests/*.test.cjs experiments/audit.cjs experiments/cloud_execution/test.cjs
+python -m unittest experiments.test_probes
+~~~
+
+[Full commands and separate opt-in integration checks](docs/PHASE_2_TEST_REPORT.md). See [rights and credits](docs/LICENSING.md) before sharing.
 
 ## Credits
 

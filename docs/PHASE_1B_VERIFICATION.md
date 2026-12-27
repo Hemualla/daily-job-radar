@@ -1,3 +1,7 @@
+# Phase 1B owner update · supersedes earlier pending one-shot status
+
+User-provided, independently observed result from the private Sheet. On 27 December 2026 at 11:12:32 PM IST the owner-authorized schedulePhaseOne trigger fetched PayPay India with one attempt, HTTP 200, 7,143 bytes and 259 ms through first flush. It wrote Backend Engineer, Senior Backend Engineer and QA (Automation) Engineer. No rerun in Phase 2. This confirms one scheduled fetch and persistent output. Trigger cleanup, long-term reliability, off-session conditions and multi-board performance remain unverified.
+
 # Phase 1B verification · 27 December 2026 IST
 
 **Verified.** Clean development/phase-0-1 at 8ddca18 with bd31880 and all prior experiments. Work limited to experimental measurement and documentation. No production, user worksheet or billing changes. See [benchmarks](LIVE_API_BENCHMARKS.md), [coverage](JOB_SOURCE_COVERAGE.md), [prioritization](EMPLOYER_PRIORITIZATION.md) and [capacity](PRODUCTION_CAPACITY.md).
