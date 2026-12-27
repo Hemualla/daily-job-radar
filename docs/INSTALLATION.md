@@ -1,6 +1,18 @@
-# Private installation · V2.2
+# Private installation · V2.3.0
 
-## Isolated pilot first
+## Phase 3 isolated onboarding pilot
+
+1. Create a **new blank private** [Google Sheet](https://sheets.new) on desktop. Keep it separate from the Phase 2 experiment and your production workbook.
+2. Choose Extensions → Apps Script. Replace the default stub with the entire raw [Code.gs](../Code.gs) from the Phase 3 branch. Save once. Keep the default V8 runtime. No HTML files, downloads of libraries or local build are required.
+3. Select **runOnboardingPilot**, click Run and review the bound project's consent. It includes spreadsheet, dialog, external request and trigger capabilities for legacy features. The onboarding pilot uses only private profile storage and UI. No deployment, API key, billing, Gmail access or trigger installation is needed.
+4. Return to the Sheet. Try a synthetic résumé first. Check extraction, correct fields, verify skills, enable a domain and save a draft. Close and rerun the same function. Verify the draft reopens, review all fields and explicitly save the verified version.
+5. Reopen, edit and confirm a second version. Test rollback and export if desired. Do not share the populated Sheet or export. Do not run setupRadar, startRadar or the Phase 2 job pilot in this document.
+
+If the modal fails, inspect Apps Script Executions. Ensure a single complete script was copied and desktop dialogs are available. If the file reader is blocked, paste text. If the dialog itself is unavailable use [the sheet-only starter](ONBOARDING.md) in a fresh private document. Stop on storage mismatch and restore the original document. See [migration](PROFILE_MIGRATION.md) before any future upgrade.
+
+## Phase 2 isolated discovery pilot · historical instructions
+
+[Owner verification is complete](PHASE_2_TEST_REPORT.md). No repeat needed for onboarding.
 
 1. Create a **new blank private** [Google Sheet](https://sheets.new). Use a separate document from production and the old one-shot experiment.
 2. Open Extensions → Apps Script. Copy the raw [generated Code.gs](../Code.gs) into the default script, replacing the stub. Keep one copy only. Save with V8 enabled.

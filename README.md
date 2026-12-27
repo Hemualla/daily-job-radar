@@ -2,18 +2,22 @@
 
 A personal job-search assistant for Google Sheets. It checks public feeds on demand or on an owner-enabled schedule in Google Apps Script, groups jobs by domain, highlights eligibility and prepares emails for manual review. Your computer can be off. It never submits an application, reads Gmail or sends messages.
 
-## Phase 2 · V2.2.0
+## Phase 3 · V2.3.0
 
-[Installation and migration](docs/INSTALLATION.md) · [Architecture](docs/PHASE_2_IMPLEMENTATION.md) · [Test results](docs/PHASE_2_TEST_REPORT.md) · [Known limitations](docs/KNOWN_LIMITATIONS.md)
+Try **runOnboardingPilot** in a new, blank, private desktop Google Sheet using only the raw [Code.gs](Code.gs). Follow [installation](docs/INSTALLATION.md). Keep this separate from the discovery pilot and production. Phase 3 has passed local tests. Owner verification inside Google remains pending.
 
-The isolated Google pilot is ready for owner testing. In a new blank private Sheet use the single [Code.gs](Code.gs) file and run **runRadarPilot** only. It measures 20 first pages, supports continuation and creates no schedule. Production deployment and Google capacity validation remain pending.
+The [eleven-step wizard](docs/ONBOARDING.md) reads text PDFs, DOCX, UTF-8 TXT or pasted text in your browser. Review extracted evidence, correct dates, select domains and confirm a version. No OCR or password support. Files are limited to 3 MB. Profiles are private to the spreadsheet and its users. Keep a separate installation for every person.
+
+[Phase 3 architecture](docs/PHASE_3_IMPLEMENTATION.md) · [Test report](docs/PHASE_3_TEST_REPORT.md) · [Privacy](docs/PROFILE_PRIVACY.md) · [Migration](docs/PROFILE_MIGRATION.md) · [Limitations](docs/KNOWN_LIMITATIONS.md)
+
+The owner verified the [Phase 2 Google pilot](docs/PHASE_2_TEST_REPORT.md) across 20 employers in approximately 20 seconds. [Discovery architecture](docs/PHASE_2_IMPLEMENTATION.md). Sustained capacity and production deployment remain pending.
 
 ## Future installation in a separate private document
 
 1. On desktop, open [a new private Google Sheet](https://sheets.new). Choose **Extensions → Apps Script**.
 2. Open [Code.gs](Code.gs) in GitHub and click **Copy raw file**. Replace the entire default script with that code. Save.
 3. In the function dropdown, select **setupRadar** and click **Run**. Review the permissions for this spreadsheet, scheduled triggers, the dialog and external job feeds. Only authorize code you trust. No card, API token or paid service is required.
-4. When setup finishes, reload the Sheet. Open **Job Radar → Import résumé text** or edit **Profile B4** directly. Paste plain text only. Import replaces the skill list with recognized terms and switches off skill claims until you confirm them. Check for omissions and false matches. The script does not save your full résumé.
+4. When setup finishes, reload the Sheet. Open **Job Radar → Get started**. The verified profile overlay is optional. Legacy skill import updates only the legacy skill list and disables outreach claims.
 5. In **Profile**, edit location, exclusions, batch, experience and enabled domains. Defaults are examples for Indian graduates. Set B31 to No to review clear mismatches instead of hiding them.
 6. In **Outreach**, fill your name, introduction, portfolio and one true project example per domain. Enable B5 only after verifying your skills. Select **Job Radar → Refresh now**.
 7. Check **Overview**, **Sources** and **Scan log**. Setup leaves schedules paused. Check **System health** and **Runtime statistics**. Only after deployment approval, use **Start or resume checks**. Use **Pause checks** for manual operation or **Emergency stop** to block both modes.
@@ -46,7 +50,7 @@ The [scheduler](docs/SCHEDULER.md) defaults to 20 page attempts, 10 shared detai
 
 ## Development
 
-Edit apps_script modules. Run the offline suite with Node 24 and Python 3.12.
+Edit apps_script modules and onboarding assets. Run the offline suite with Node 24 and Python 3.12.
 
 ~~~sh
 node build.cjs
@@ -55,8 +59,12 @@ node --test test.cjs tests/*.test.cjs experiments/audit.cjs experiments/cloud_ex
 python -m unittest experiments.test_probes
 ~~~
 
-[Full commands and separate opt-in integration checks](docs/PHASE_2_TEST_REPORT.md). See [rights and credits](docs/LICENSING.md) before sharing.
+[Separate opt-in discovery integration checks](docs/PHASE_2_TEST_REPORT.md). See [rights and credits](docs/LICENSING.md) before sharing.
+
+See [onboarding browser checks](docs/PHASE_3_TEST_REPORT.md) for additional local verification.
 
 ## Credits
+
+PDF.js 4.10.38 © 2024 Mozilla Foundation, [Apache 2.0](onboarding/vendor/PDFJS-LICENSE).
 
 Employer registry by the [Career Ops contributors](https://github.com/career-ops-hq/career-ops/tree/main/employers), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Selected PayPay India and Pippin Technologies India board records were reduced to names and board identifiers. Preserve attribution when sharing. The filtering and drafting logic is implemented independently. [FreeHire](https://github.com/strelov1/freehire) provides the optional search endpoint. Job descriptions belong to their respective providers.

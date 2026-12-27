@@ -1,6 +1,6 @@
 # Phase 2 · discovery engine · 27 December 2026 IST
 
-Branch `development/phase-2-job-engine` builds on `667b344`, including `bd31880`, `8ddca18` and `a6ef271`. Phase 2 stops at a prepared private pilot. No deployment, continuous schedule or Phase 3 work. The one-shot Phase 1B owner result is recorded in [verification](PHASE_1B_VERIFICATION.md).
+Branch `development/phase-2-job-engine` builds on `667b344`, including `bd31880`, `8ddca18` and `a6ef271`. The owner subsequently completed the [20-employer Google pilot](PHASE_2_TEST_REPORT.md) in approximately 20 seconds. No deployment, continuous schedule or Phase 3 work. The one-shot Phase 1B owner result is recorded in [verification](PHASE_1B_VERIFICATION.md).
 
 ## Execution path
 

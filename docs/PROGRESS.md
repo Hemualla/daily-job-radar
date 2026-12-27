@@ -1,3 +1,9 @@
+# Phase 3 handoff · 28 December 2026 IST
+
+Branch development/phase-3-resume-onboarding continues from 7427ec9 and b778115. [Owner's Phase 2 Google evidence](PHASE_2_TEST_REPORT.md) supersedes the older pending status. [Private onboarding](PHASE_3_IMPLEMENTATION.md) and the [isolated pilot](INSTALLATION.md) are prepared. [Verification](PHASE_3_TEST_REPORT.md) covers 60 automated unit tests plus Chromium. No Phase 3 deployment, trigger activation or private Sheet changes. Await explicit authorization before Phase 4.
+
+---
+
 # Phase 2 implementation handoff · 27 December 2026 IST
 
 Development branch development/phase-2-job-engine based on completed Phase 1B. [Implementation](PHASE_2_IMPLEMENTATION.md), [test evidence](PHASE_2_TEST_REPORT.md) and [pilot instructions](INSTALLATION.md) are ready. Owner one-shot evidence recorded. Verified 24 public reads and 50 offline tests. Pilot execution, authorized deployment and sustained validation are pending. No private changes or trigger activation. Stop before Phase 3.

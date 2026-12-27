@@ -1,3 +1,9 @@
+# Phase 3 evidence update · 28 December 2026 IST
+
+The owner reported a [successful isolated 20-board Google run](PHASE_2_TEST_REPORT.md) with 1,482 ms combined fetch and 18,865 ms through the last recorded flush. The older scenarios below remain estimates. A list-only run does not establish daily runtime or storage capacity.
+
+---
+
 # Production capacity · 27 December 2026
 
 **Measured Python input.** 34/34 list reads, mean 306 ms, p95 752 ms, mean 552,469 bytes, max 3.74 MB. Five partial boards. Zero failures in one window does not establish long-term reliability. Python transport and JSON decoding are not Google timing measurements.

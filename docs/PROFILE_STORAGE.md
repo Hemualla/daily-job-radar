@@ -1,0 +1,7 @@
+# Profile storage and recovery
+
+Each bound document owns a Private profile sheet. Document Properties holds the document and tab identity, mode, revision, version and slot numbers. Four slots in A2:D9 hold the current version, previous version, draft and a spare. Chunks are prefixed with a tilde to prevent formula interpretation and capped at 32,000 UTF-16 units. Leave these engine cells untouched.
+
+Under a document lock, writes validate a revision, serialize to an unused slot, flush, read back and compare before switching pointers. A failed staged save leaves the previous version readable. A later successful operation cleans unused slots. Sheets and Properties are separate services. A hard failure after pointer publication can leave a stale spare until cleanup. Reset intentionally clears storage and is irreversible in the application.
+
+A draft never participates in discovery. Confirming advances the version. Rollback exchanges the two confirmed slots, increments version and discards the draft. Import the working JSON export as a draft, review and reconfirm before use. To erase all profile versions type RESET and accept the explicit prompt. This clears the private slots and the owned starter input cells. Applications, tracked jobs, contact overrides, legacy profile and unrelated cells remain. Google revision history, prior generated results and downloaded exports have their own retention.

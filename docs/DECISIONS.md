@@ -1,3 +1,9 @@
+# Phase 3 · 28 December 2026 IST
+
+Authorize private onboarding only. Use local browser parsing, pinned bundled PDF.js and native DOCX text extraction to avoid remote parsers, billing and Drive permissions. Require review before replacing a confirmed version. Store structured evidence in a private document, separate drafts from discovery and leave legacy configuration untouched. Preserve existing ranking. Keep pilot and production documents separate.
+
+---
+
 # Phase 2 · 27 December 2026 IST
 
 Authorized job discovery only. The historical scope holds below have been superseded. Keep one generated installation file and maintain modules in apps_script. Replace transient collection with ordered page commits and conservative removal evidence. Preserve the old install key and editable tabs. Owner activation is separate. Use direct providers first, restrict FreeHire to explicit personal use and keep tests independent of live calls. Require observed Google performance before scaling.
