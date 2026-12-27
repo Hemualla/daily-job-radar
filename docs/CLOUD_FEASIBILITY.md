@@ -1,3 +1,11 @@
+# Phase 1B update · 27 December 2026
+
+**Verified.** Official quota pages now accessible. [Current review](PHASE_1B_VERIFICATION.md) supersedes previous Google assumptions including the obsolete grid limit. Google now publishes 20 million cells or 100 MB. Supabase confirms one week inactivity pause. [Updated estimates](PRODUCTION_CAPACITY.md) use the live 34-board sample. No Apps Script timing verified.
+
+---
+
+## Historical Phase 1 record · superseded where noted
+
 # Cloud feasibility · researched 27 December 2026
 
 Evidence grades: **source** means first-party documentation read from upstream repositories on this date. **Provisional** means the published web page was blocked and numbers are planning assumptions pending recheck. No account signup, availability test from India, trial, billing activation or paid provisioning. Unconfirmed eligibility fails the deployment gate. Free plan terms may change.

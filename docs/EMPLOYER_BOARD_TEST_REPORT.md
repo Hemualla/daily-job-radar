@@ -1,3 +1,11 @@
+# Phase 1B · 27 December 2026 IST
+
+**Measured.** All original 24 boards and ten additional existing starter boards responded. Run python -m experiments.employer_boards.check --compare. Additional IDs are enterpret, singlestore, karya, formaaiinc3, gleanwork, addepar1, granica, rearc, oscilar and bidgely-inc. Serial list sample with a 24 MB cap and no detail fan-out. Results include 2,161 rows, 2,094 board-unique postings and 705 India location matches. All five SmartRecruiters pages partial. See [platform measurements](LIVE_API_BENCHMARKS.md) for dates, missing fields and methodology. Current environment needs no further job API network grants.
+
+---
+
+## Historical Phase 1 record · superseded where noted
+
 # Direct boards · 27 December 2026 IST
 
 Run python -m experiments.employer_boards.check after checking permissions. The 24 IDs in check.py sample current Indian-targeted settings and additional registry records across five platforms. India-oriented identifiers guide sampling only. No live hiring evidence available for prioritization. Serial GET, one second spacing, redirects disabled, 12 MB cap, one list page per board, no detail fan-out. Stop a provider after transport failure.

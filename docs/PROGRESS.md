@@ -1,3 +1,15 @@
+# Phase 1B handoff · 27 December 2026 IST
+
+**Stop before Phase 2.** Branch development/phase-0-1 at baseline 8ddca18 after bd31880. Phase 1B experiment commit a6ef271. See git log for the documentation commit. Production unchanged.
+
+**Verified and measured.** [Verification](PHASE_1B_VERIFICATION.md), [benchmarks](LIVE_API_BENCHMARKS.md), [comparison](JOB_SOURCE_COVERAGE.md), [employer priorities](EMPLOYER_PRIORITIZATION.md), [capacity](PRODUCTION_CAPACITY.md). All 34 sampled employer boards succeeded, both FreeHire endpoints succeeded, matched 107 IDs, 28 automated tests passed. Six job domains now allowed. Google consumer quotas checked. No additional expenditure.
+
+**Blocked and pending.** Editor and script API blocked before sign-in. Owner can run the isolated probe via the bound editor as described in PHASE_1_TEST_RESULTS.md. Read only the new result tab, verify execution history, trigger expiration and persistence. No setupRadar. No verified Google performance yet. Do not enable a production schedule. Retain all privacy, cost and manual outreach constraints. Any future Phase 2 work requires explicit instruction.
+
+---
+
+## Historical Phase 1 record · superseded where noted
+
 # Handoff · 27 December 2026
 
 **Stop at Phase 1. Phase 2 is not authorized.** Read AGENTS.md, DECISIONS.md, PHASE_1_TEST_RESULTS.md and KNOWN_LIMITATIONS.md. Development branch development/phase-0-1 from 5453e69. Experiment commit bd31880. Use git log for the documentation commit. No production code changes or deployment.

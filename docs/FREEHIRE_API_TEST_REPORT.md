@@ -1,3 +1,13 @@
+# Phase 1B · 27 December 2026 IST
+
+**Measured.** Both public endpoints succeeded without credentials. The final full-text run returned 800 rows, 530 distinct slugs and 47 India junior technology signals in 16 requests. All 800 rows included the IN tag. No ignored filters or rejected values. Only 470 unique records had independent India location text. Six explicit 2027 wording hits, two in the 47. Full cohort qualification remains unverified. [Benchmark details](LIVE_API_BENCHMARKS.md) include request accounting and timestamp limits.
+
+Run python -m experiments.freehire.search --full for agent descriptions. 50 results/page. The original 14 categories now include exact machine learning intern and backend development queries. Offsets 0 and 50 tested on the first two searches. Do not sum query totals. Guest limits and personal-use restrictions confirmed from [API](https://freehire.me/docs/api.md) and [terms](https://freehire.me/terms). Use only for optional personal research. No raw data distribution.
+
+---
+
+## Historical Phase 1 record · superseded where noted
+
 # FreeHire public API · 27 December 2026 IST
 
 Read first-party API contract in pinned web/static/docs/api.md before requests. Run python -m experiments.freehire.search from project root (standard library). No credentials, one-second spacing, 25 results requested per page, stop on access or rate restriction. Full planned query list lives in search.py. Search IN, count Bengaluru/Bangalore, Hyderabad, Chennai, Pune, Mumbai, Gurugram/Gurgaon and Noida locally. Geography params combine with OR. Query trailing words may be dropped. Inspect ignored filters, internship classification and remote eligibility before counting.

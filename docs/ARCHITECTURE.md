@@ -1,3 +1,11 @@
+# Phase 1B recommendation · 27 December 2026
+
+**Estimated.** Keep architecture A with a smaller 20-employer pilot after Google trigger verification. Plan hourly scans, owner-controlled private storage and source-specific backoff. Direct-first with optional personal FreeHire only. SmartRecruiters needs detail and paging validation. Never promote mixed FreeHire posted_at as guaranteed original publication. [Capacity](PRODUCTION_CAPACITY.md) and [verification](PHASE_1B_VERIFICATION.md) supersede the initial workload assumptions. No production change.
+
+---
+
+## Historical Phase 1 record · superseded where noted
+
 # Production choice · feasibility only · 27 December 2026
 
 Judgment scores 1–5, weighted sum divided by 5. Weights in header, hard requirements override rank. No production rollout approved.

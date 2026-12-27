@@ -1,3 +1,11 @@
+# Phase 1B results · 27 December 2026
+
+**Measured.** 18 Node and 10 Python tests passed, zero failures or skips in the final suite. Six new tests cover cohort context, Workable identity/calendar dates, secondary locations, country/date separation, partial SmartRecruiters lists and capacity budgets. A development rerun caught a dropped city-alias count, restored before the final run. All six hosts reachable. [Live verification](PHASE_1B_VERIFICATION.md) and [benchmarks](LIVE_API_BENCHMARKS.md) supersede earlier failures. Google editor still blocked. The private connector timestamp persisted. No new Sheet edits by Codex.
+
+---
+
+## Historical Phase 1 record · superseded where noted
+
 # Verification record · 27 December 2026 · Asia/Kolkata
 
 From the primary checkout, Python 3.12 and Node 24, no installed project packages required.

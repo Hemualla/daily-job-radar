@@ -1,3 +1,11 @@
+# Phase 1B · 27 December 2026
+
+Preserve the original implementation. Use direct feeds first and keep FreeHire optional for the individual. Separate literal dates, first publication, release, last publication and reported dates. Prioritize 20 supported employers for a future measured pilot. Require owner-authorized Google evidence before claiming cloud readiness. Phase 2 remains unauthorized.
+
+---
+
+## Historical Phase 1 record · superseded where noted
+
 # Decisions · 27 December 2026
 
 1. Preserve Code.gs, README.md and test.cjs unchanged. Isolate characterization and feasibility work.
