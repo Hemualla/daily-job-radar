@@ -1,3 +1,9 @@
+# Phase 3B automation · 28 December 2026 IST
+
+Eliminating repeated source copying is the Phase 3B objective. Retain the isolated pilot as the first target. Use a credential-free Codex build and a pinned owner-side Python utility with interactive Google OAuth. No scheduled deployment, persistent Google tokens or billed infrastructure. See [method comparison](AUTOMATED_DEPLOYMENT.md).
+
+---
+
 # Phase 3B · 28 December 2026 IST
 
 The roadmap identifies isolated Google onboarding as the next gate. Keep a pilot-only build on the existing branch and omit scheduler and public job API services. Leave the complete Phase 3 source and installation artifact unchanged. No owner approval for a live rollout is inferred.

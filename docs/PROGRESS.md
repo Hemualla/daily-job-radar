@@ -1,3 +1,9 @@
+# Phase 3B automation · 28 December 2026 IST
+
+The [deployment utility](AUTOMATED_DEPLOYMENT.md) now builds from a reviewed GitHub SHA and supports owner OAuth, target checks, backup, approval, verified upload, Google versions and rollback. [78 tests and both browser runs passed](PHASE_3B_TEST_REPORT.md). Google access remains blocked here. Next gate is [owner setup](GOOGLE_AUTHENTICATION.md) and an explicitly approved isolated release. No schedules or Phase 4.
+
+---
+
 # Phase 3B · 28 December 2026 IST
 
 The existing deployment branch has an [isolated onboarding package](PHASE_3B_DEPLOYMENT.md). Both local builds, 64 unit tests and both Chromium runs passed. Google execution remains pending. No production deployment or Phase 4 work.
