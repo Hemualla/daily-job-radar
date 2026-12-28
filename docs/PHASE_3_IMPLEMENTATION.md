@@ -1,3 +1,5 @@
+> Historical record. See [current status](PROGRESS.md) and [current platform limits](TECHNICAL_LIMITATIONS.md) for superseding evidence.
+
 # Phase 3 · Private onboarding · 28 December 2026 IST
 
 V2.3.0 builds on b778115 and 7427ec9. The owner verified the [Phase 2 Google pilot](PHASE_2_TEST_REPORT.md). This phase adds a private, optional profile and a separate **runOnboardingPilot**. No changes were deployed to private installations. No schedules, applications or email were initiated.

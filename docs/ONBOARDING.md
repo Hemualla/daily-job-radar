@@ -1,6 +1,6 @@
 # Onboarding walkthrough
 
-For your first test follow [Installation](INSTALLATION.md) and run **runOnboardingPilot**. In a future approved installation open **Job Radar → Get started**. Each person needs a separate private Sheet and bound script. Do not share a populated copy.
+For the [isolated pilot](PHASE_3B_DEPLOYMENT.md) choose **Job Radar pilot → Open or resume onboarding** in the bound Sheet. In a future approved installation open **Job Radar → Get started**. Each person needs a separate private Sheet and bound script. Do not share a populated copy.
 
 1. **Welcome.** Read the privacy notice. Use Import résumé first to prefill earlier steps, or enter details manually. Existing installations can preview their legacy settings.
 2. **Personal details.** Enter only what you want. Check contact spelling, country, professional links and summary. Use HTTPS.

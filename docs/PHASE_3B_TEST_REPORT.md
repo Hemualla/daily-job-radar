@@ -15,4 +15,6 @@ The 78 tests include simulated API behavior. Coverage includes invalid targets, 
 
 Reproduce on the reviewed current branch tip with the [release command](AUTOMATED_DEPLOYMENT.md). Run only the deployment suite with `python3 deployment/automation/test_automation.py`.
 
-**No live Google deployment.** The Cloud proxy rejected the script.googleapis.com discovery connection with CONNECT 403. No owner desktop OAuth grant, validated private target or live approval was available. API setup, tenant eligibility, Google source normalization, actual writes, version creation and rollback remain unverified on Google. No schedules activated. The next gate is the [owner check](GOOGLE_AUTHENTICATION.md), then explicit isolated approval.
+## Live boundary
+
+The original Cloud run encountered CONNECT 403 at script.googleapis.com and performed no live deployment. The [subsequent owner report](PROGRESS.md) establishes OAuth, backup, successful upload, Google version 1 verification and opening the dialog from the bound Sheet after an editor context error. Live rollback, extraction quality and persistence remain unverified. No independent private Google inspection occurred in Phase 3B.1.

@@ -1,3 +1,5 @@
+> Historical record. See [current status](PROGRESS.md) and [current platform limits](TECHNICAL_LIMITATIONS.md) for superseding evidence.
+
 # Phase 3 verification · 28 December 2026 IST
 
 ## Automated checks

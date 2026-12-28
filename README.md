@@ -1,14 +1,20 @@
 # Daily Job Radar V2
 
-## Phase 3B · Pilot-only installation
+## Phase 3B.1 · documentation handoff
 
-For an isolated onboarding test use the [pilot-only Code.gs](deployment/pilot/Code.gs) in a new blank private Sheet. Follow the [installation and verification steps](docs/PHASE_3B_DEPLOYMENT.md). The pilot excludes job requests and scheduler controls. The Phase 3 instructions below describe the separate full bundle.
+[Master roadmap](docs/MASTER_ROADMAP.md) · [Progress and owner evidence](docs/PROGRESS.md) · [Requirements](docs/PRODUCT_REQUIREMENTS.md) · [Feature checklist](docs/FEATURE_CHECKLIST.md) · [Architecture](docs/ARCHITECTURE.md) · [Testing](docs/TESTING_STRATEGY.md)
+
+The owner verified deployment of the isolated single-résumé pilot as Google script version 1. Open **Job Radar pilot → Open or resume onboarding** from the bound spreadsheet. Direct editor launch produced a context error. Extraction accuracy and profile persistence still need evidence. [Phase 3C](docs/NEXT_PHASE.md) is planned and awaits authorization.
+
+For a fresh isolated test see the [pilot guide](docs/PHASE_3B_DEPLOYMENT.md). The pilot omits discovery and scheduling. Use the [approved updater](docs/AUTOMATED_DEPLOYMENT.md) for authorized releases. Keep the existing pilot intact.
+
+## Full application · separate installation
 
 A personal job-search assistant for Google Sheets. It checks public feeds on demand or on an owner-enabled schedule in Google Apps Script, groups jobs by domain, highlights eligibility and prepares emails for manual review. Your computer can be off. It never submits an application, reads Gmail or sends messages.
 
 ## Phase 3 · V2.3.0
 
-Try **runOnboardingPilot** in a new, blank, private desktop Google Sheet using only the raw [Code.gs](Code.gs). Follow [installation](docs/INSTALLATION.md). Keep this separate from the discovery pilot and production. Phase 3 has passed local tests. Owner verification inside Google remains pending.
+The [full bundle](Code.gs) has a separate [installation guide](docs/INSTALLATION.md). Its production behavior is unverified.
 
 The [eleven-step wizard](docs/ONBOARDING.md) reads text PDFs, DOCX, UTF-8 TXT or pasted text in your browser. Review extracted evidence, correct dates, select domains and confirm a version. No OCR or password support. Files are limited to 3 MB. Profiles are private to the spreadsheet and its users. Keep a separate installation for every person.
 
@@ -19,7 +25,7 @@ The owner verified the [Phase 2 Google pilot](docs/PHASE_2_TEST_REPORT.md) acros
 ## Future installation in a separate private document
 
 1. On desktop, open [a new private Google Sheet](https://sheets.new). Choose **Extensions → Apps Script**.
-2. Open [Code.gs](Code.gs) in GitHub and click **Copy raw file**. Replace the entire default script with that code. Save.
+2. Use the [approved full release procedure](docs/AUTOMATED_DEPLOYMENT.md) on its own private target.
 3. In the function dropdown, select **setupRadar** and click **Run**. Review the permissions for this spreadsheet, scheduled triggers, the dialog and external job feeds. Only authorize code you trust. No card, API token or paid service is required.
 4. When setup finishes, reload the Sheet. Open **Job Radar → Get started**. The verified profile overlay is optional. Legacy skill import updates only the legacy skill list and disables outreach claims.
 5. In **Profile**, edit location, exclusions, batch, experience and enabled domains. Defaults are examples for Indian graduates. Set B31 to No to review clear mismatches instead of hiding them.

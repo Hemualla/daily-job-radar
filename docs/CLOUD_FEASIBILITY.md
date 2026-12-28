@@ -1,3 +1,5 @@
+> Historical record. See [current status](PROGRESS.md) and [current platform limits](TECHNICAL_LIMITATIONS.md) for superseding evidence.
+
 # Phase 1B update · 27 December 2026
 
 **Verified.** Official quota pages now accessible. [Current review](PHASE_1B_VERIFICATION.md) supersedes previous Google assumptions including the obsolete grid limit. Google now publishes 20 million cells or 100 MB. Supabase confirms one week inactivity pause. [Updated estimates](PRODUCTION_CAPACITY.md) use the live 34-board sample. No Apps Script timing verified.

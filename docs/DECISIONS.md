@@ -1,3 +1,9 @@
+# Phase 3B.1 · 28 December 2026 IST
+
+[Master roadmap](MASTER_ROADMAP.md) supersedes prior phase sequences. Preserve the owner-verified single-résumé deployment. [Phase 3C](NEXT_PHASE.md) precedes matching so each recommendation can identify an exact document and its evidence. Prefer per-file Drive access subject to a separate permission test. Expand coverage by marginal relevant vacancies per measured budget. No application, Google or billing changes authorized.
+
+## Historical decisions in reverse order
+
 # Phase 3B automation · 28 December 2026 IST
 
 Eliminating repeated source copying is the Phase 3B objective. Retain the isolated pilot as the first target. Use a credential-free Codex build and a pinned owner-side Python utility with interactive Google OAuth. No scheduled deployment, persistent Google tokens or billed infrastructure. See [method comparison](AUTOMATED_DEPLOYMENT.md).

@@ -1,3 +1,5 @@
+> Historical record. See [current status](PROGRESS.md) and [current platform limits](TECHNICAL_LIMITATIONS.md) for superseding evidence.
+
 # Daily Job Radar V2
 
 A personal job discovery assistant for Indian graduates. Each user owns a private dashboard and manually reviews eligibility, applies and sends messages. Long-term goals include profile onboarding, source rotation, dated evidence, explainable ranking, verified public hiring contacts, application history and follow-ups. No unattended outreach or submissions.
