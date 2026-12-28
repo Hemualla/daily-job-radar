@@ -1,5 +1,9 @@
 # Private installation · V2.3.0
 
+## Phase 3B · Separate pilot package
+
+For a fresh onboarding test follow the [pilot-only guide](PHASE_3B_DEPLOYMENT.md). Choose one bundle per document. The instructions below describe the full Phase 3 project.
+
 ## Phase 3 isolated onboarding pilot
 
 1. Create a **new blank private** [Google Sheet](https://sheets.new) on desktop. Keep it separate from the Phase 2 experiment and your production workbook.

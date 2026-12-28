@@ -1,3 +1,9 @@
+# Phase 3B · 28 December 2026 IST
+
+The roadmap identifies isolated Google onboarding as the next gate. Keep a pilot-only build on the existing branch and omit scheduler and public job API services. Leave the complete Phase 3 source and installation artifact unchanged. No owner approval for a live rollout is inferred.
+
+---
+
 # Phase 3 · 28 December 2026 IST
 
 Authorize private onboarding only. Use local browser parsing, pinned bundled PDF.js and native DOCX text extraction to avoid remote parsers, billing and Drive permissions. Require review before replacing a confirmed version. Store structured evidence in a private document, separate drafts from discovery and leave legacy configuration untouched. Preserve existing ranking. Keep pilot and production documents separate.

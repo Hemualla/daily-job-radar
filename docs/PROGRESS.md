@@ -1,3 +1,9 @@
+# Phase 3B · 28 December 2026 IST
+
+The existing deployment branch has an [isolated onboarding package](PHASE_3B_DEPLOYMENT.md). Both local builds, 64 unit tests and both Chromium runs passed. Google execution remains pending. No production deployment or Phase 4 work.
+
+---
+
 # Phase 3 handoff · 28 December 2026 IST
 
 Branch development/phase-3-resume-onboarding continues from 7427ec9 and b778115. [Owner's Phase 2 Google evidence](PHASE_2_TEST_REPORT.md) supersedes the older pending status. [Private onboarding](PHASE_3_IMPLEMENTATION.md) and the [isolated pilot](INSTALLATION.md) are prepared. [Verification](PHASE_3_TEST_REPORT.md) covers 60 automated unit tests plus Chromium. No Phase 3 deployment, trigger activation or private Sheet changes. Await explicit authorization before Phase 4.

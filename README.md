@@ -1,5 +1,9 @@
 # Daily Job Radar V2
 
+## Phase 3B · Pilot-only installation
+
+For an isolated onboarding test use the [pilot-only Code.gs](deployment/pilot/Code.gs) in a new blank private Sheet. Follow the [installation and verification steps](docs/PHASE_3B_DEPLOYMENT.md). The pilot excludes job requests and scheduler controls. The Phase 3 instructions below describe the separate full bundle.
+
 A personal job-search assistant for Google Sheets. It checks public feeds on demand or on an owner-enabled schedule in Google Apps Script, groups jobs by domain, highlights eligibility and prepares emails for manual review. Your computer can be off. It never submits an application, reads Gmail or sends messages.
 
 ## Phase 3 · V2.3.0

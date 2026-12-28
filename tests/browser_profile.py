@@ -2,6 +2,7 @@
 import io
 import json
 import subprocess
+import sys
 import zipfile
 from playwright.sync_api import sync_playwright
 from reportlab.pdfgen import canvas
@@ -34,7 +35,7 @@ def word():
     return stream.getvalue()
 
 html = subprocess.check_output(['node','-e',"""const vm=require('node:vm'),fs=require('node:fs');
-process.stdout.write(vm.runInNewContext(fs.readFileSync('Code.gs','utf8')+';radarDialogSource_()'))"""]).decode()
+process.stdout.write(vm.runInNewContext(fs.readFileSync(process.argv[1],'utf8')+';radarDialogSource_()'))""",sys.argv[1] if len(sys.argv)>1 else "Code.gs"]).decode()
 mock = """<script>window.google={script:{run:{
 withSuccessHandler(f){this.ok=f;return this},withFailureHandler(f){return this},
 loadRadarProfile(){this.ok(window.saved||{profile:radarBlank(),revision:0,pilot:true,version:0,step:0,today:'2026-12'})},
