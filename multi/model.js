@@ -17,35 +17,10 @@ const libraryDomains={...RADAR_DOMAINS,
 };
 const libraryPrefs=[...RADAR_PREFS,'preferredDomains','completionDate','certificateAvailable','fullTimeAvailability','educationStatus','workAuthorization','visaSponsorship','noticePeriod','activeBacklogs','percentage','cgpa','employmentBonds'];
 function libraryBlank(){
- return {schema:2,revision:0,records:[],removed:[],preferences:{},aliases:'',manual:[],choices:{},master:null,checkpoints:[],migration:null};
+ return {schema:2,review:null,revision:0,records:[],removed:[],preferences:{},aliases:'',manual:[],choices:{},master:null,checkpoints:[],migration:null};
 }
 function cleanKey(s){return String(s).normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ');}
 function splitList(s){return [...new Set(s.split(',').map(x=>x.trim()).filter(Boolean))];}
-function classifyDocument(text,aliases=''){
- const terms=new Map(Object.entries(libraryDomains));
- for(const line of aliases.split('\n').filter(x=>x.trim())){
-  const [label,...rest]=line.split('='), name=label.trim();
-  if(!name||!rest.join('').trim())throw Error('Use Domain = keyword, alias on each line.');
-  terms.set(name,[terms.get(name),rest.join('=')].filter(Boolean).join(','));
- }
- const lines=text.split(/\n/).map(cleanKey);
- const result=[];
- for(const [name,words] of terms){
-  const evidence=[];
-  for(const term of new Set(splitList(words).map(cleanKey))){
-   const escaped=term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-   const rx=new RegExp('(^|[^a-z0-9])'+escaped+'(?![a-z0-9])');
-   const i=lines.findIndex(l=>rx.test(l));
-   if(i>=0)evidence.push({term,line:i+1,weight:i<3?3:2});
-  }
-  // Overlapping aliases in a single phrase are only one signal.
-  const independent=evidence.filter(x=>!evidence.some(y=>x!==y&&x.line===y.line&&y.term.includes(x.term)));
-  if(independent.length<2)continue;
-  const score=independent.reduce((n,x)=>n+x.weight,0);
-  result.push({name,score,evidence,confidence:evidence.length>=4?'Strong':'Tentative'});
- }
- return result.sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name));
-}
 function documentFacts(p,text=''){
  const facts=[];
  for(const section of Object.keys(RADAR_FIELDS)){
@@ -105,10 +80,13 @@ function masterGroups(db){
   if(f.section==='skills')norm=RADAR_INDEX.terms.get(norm)?.skill.toLowerCase()||norm;
   let item=g.options.find(o=>o.norm===norm);
   if(!item){item={norm,value:f.value,sources:[]};g.options.push(item);}
+  if(item.sources.some(s=>s.version===f.version))g.duplicate=true;
+  if(!f.corrected&&['Low','Review','Conflicting'].includes(f.confidence))g.weak=true;
   item.sources.push({version:f.version,section:f.section,field:f.field,index:f.index??0,corrected:!!f.corrected});
  }
- for(const v of verifiedVersions(db)){
+ for(const v of db.review?chosenVersions(db):verifiedVersions(db)){
   const facts=versionFacts(v);
+  if(db.review&&!domainAccepted(v))for(const f of facts)if(f.section==='domains')f.confidence='Review';
   const rows=new Map();
   for(const f of facts){
    const key=f.section+' '+(f.index||0);
@@ -118,7 +96,10 @@ function masterGroups(db){
   for(const f of facts){
    const row=rows.get(f.section+' '+(f.index||0));
    let context='';
-   if(f.section==='education')context=(row.degree||'education').replace(/[. ]/g,'').toUpperCase();
+   if(f.section==='education'){
+    context=(row.degree||'education').replace(/[. ]/g,'').toUpperCase();
+    if(f.field==='degree')context='qualification '+(f.index+1);
+   }
    if(f.section==='education'&&f.field==='university')f.field='institution';
    if(['internships','work'].includes(f.section))context=row.organization||row.title||'position';
    if(f.section==='projects')context=row.title||'project';
@@ -147,10 +128,10 @@ function masterGroups(db){
 function masterResult(db){
  const facts=[],pending=[];
  for(const g of masterGroups(db)){
-  const choice=db.choices[g.key]||{};
+  const choice=reviewDecision(db,g);
   let selected=g.options;
   if(choice.mode==='reject')continue;
-  if(choice.mode==='defer'||(!choice.mode&&(g.timeline||g.options.length>1))){pending.push(g.label);continue;}
+  if(choice.mode==='defer'||(!choice.mode&&needsReview(g))){pending.push(g.label);continue;}
   if(choice.mode==='edit'){
    if(!choice.value?.trim())throw Error('Enter the corrected value or defer.');
    selected=[{value:choice.value.trim(),sources:[{version:'manual',field:g.label,corrected:true},...g.options.flatMap(o=>o.sources)]}];
@@ -158,4 +139,14 @@ function masterResult(db){
   for(const o of selected)facts.push({label:g.label,value:o.value,sources:o.sources});
  }
  return {facts,pending,preferences:db.preferences};
+}
+
+// Decisions are bound to the exact set of options and source versions.
+function choiceSignature(g){
+ return JSON.stringify(g.options.map(o=>[o.norm,o.sources.map(s=>s.version)]));
+}
+function reviewDecision(db,g){
+ const c=db.choices[g.key]||{};
+ if(db.review&&c.mode&&c.signature!==choiceSignature(g))return {mode:'defer'};
+ return c;
 }

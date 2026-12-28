@@ -81,6 +81,7 @@ test('restore treats imports as drafts, rejects unsafe URLs and retains no forei
 });
 test('unrelated reserved-column content remains intact',()=>{
  const c=fixture(),db=c.libraryRequest('open').db;
+ c.loadRadarProfile();
  const cell=c.sheets.get('Private profile').getRange(2,5);
  cell.setValue('User data');
  assert.throws(()=>c.libraryRequest('save',{revision:0,db}),/Invalid/);

@@ -40,6 +40,11 @@ function libraryValidate_(db){
    }
   }
  }
+ if(db.review){
+  allowed(db.review,['selected','required']);
+  libraryAssert_(Array.isArray(db.review.selected)&&db.review.selected.every(validId_)&&
+   Array.isArray(db.review.required)&&db.review.required.every(k=>libraryPrefs.includes(k)));
+ }
  db.manual.forEach(fact);
  for(const [k,v] of Object.entries(db.preferences)){libraryAssert_(libraryPrefs.includes(k));str(v,500);}
  for(const task of db.checkpoints){
@@ -55,8 +60,8 @@ function libraryValidate_(db){
 function libraryHash_(data){
  return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,data).map(n=>('0'+(n&255).toString(16)).slice(-2)).join('');
 }
-function libraryLoad_(){
- const store=radarStore_(true),key='RADAR_LIBRARY_V2';
+function libraryLoad_(create=true){
+ const store=radarStore_(create),key='RADAR_LIBRARY_V2';
  const ptr=JSON.parse(store.props.getProperty(key)||'null');
  let db=libraryBlank();
  if(ptr){
@@ -90,7 +95,7 @@ function libraryWrite_(ctx,db){
 }
 function libraryLegacy_(store){
  const s=store.state;
- if(!s.active&&!s.previous&&!s.draft)return null;
+ if(!s||!s.active&&!s.previous&&!s.draft)return null;
  return {state:s,active:radarRead_(store,s.active),previous:radarRead_(store,s.previous),draft:radarRead_(store,s.draft)};
 }
 function legacyImport_(ctx,legacy){
@@ -128,6 +133,9 @@ function libraryDrive_(store,action,args){
  libraryAssert_(!list.nextPageToken&&list.files.length<=1);
  let file=list.files[0];
  if(action==='trash'&&!file)return true;
+ if(action==='upload'){
+  libraryAssert_(typeof args.data==='string'&&args.data.length<=4000000&&libraryHash_(Utilities.base64Decode(args.data))===hash);
+ }
  if(action==='upload'&&!file){
   const bytes=Utilities.base64Decode(args.data);
   libraryAssert_(bytes.length>0&&bytes.length<=3000000&&libraryHash_(bytes)===hash);
@@ -151,9 +159,10 @@ function libraryRequest(action,args={}){
  const lock=LockService.getDocumentLock();
  if(!lock.tryLock(3000))throw Error('Library busy. Retry in a moment.');
  try{
-  const ctx=libraryLoad_(),{store,db}=ctx;
-  if(action==='open')return {db,drive:typeof Drive!=='undefined',legacy:libraryLegacy_(store)?.state||null};
+  const ctx=libraryLoad_(action!=='open'),{store,db}=ctx;
+  if(action==='open')return {db,base:!!store.props.getProperty('JR31_BASE'),backup:!!store.props.getProperty('JR31_LAST'),drive:typeof Drive!=='undefined',legacy:libraryLegacy_(store)?.state||null};
   if(args.revision!==db.revision)throw Error('Another window saved changes. Reopen before editing.');
+  if(['reanalyze','undoAnalysis','attach','verify'].includes(action))return reviewUpgrade_(ctx,action,args);
   if(action==='migrate'){
    const legacy=libraryLegacy_(store);
    libraryAssert_(legacy&&args.consent==='MIGRATE'&&!db.migration&&!db.records.length&&legacy.state.revision===args.legacy);
@@ -167,7 +176,7 @@ function libraryRequest(action,args={}){
    const next=args.db;
    if(action==='restore'){
     libraryAssert_(!db.records.length&&!db.removed.length&&!db.migration&&args.consent==='RESTORE');
-    next.migration=null;next.choices={};next.master=null;next.checkpoints=[];
+    next.review=null;next.migration=null;next.choices={};next.master=null;next.checkpoints=[];
     for(const r of next.records)for(const v of r.versions){v.original=false;v.confirmed=false;}
    }else{
     next.migration=db.migration;
@@ -182,13 +191,21 @@ function libraryRequest(action,args={}){
     }
    }
    libraryValidate_(next);
+   if(ctx.ptr&&!db.review&&next.review)snapshotSave_(ctx,true);
    const remaining=new Set(next.records.flatMap(r=>r.versions.map(v=>v.id)));
    const removed=db.records.flatMap(r=>r.versions).filter(v=>!remaining.has(v.id));
    if(removed.length){
     libraryAssert_(args.consent==='DELETE'&&removed.every(v=>next.removed.includes(v.id)));
     for(const v of removed)if(v.original)libraryDrive_(store,'trash',{version:v.id,hash:v.hash});
    }
-   next.master=args.confirm?{...masterResult(next),confirmedAt:new Date().toISOString()}:null;
+   if(args.confirm){
+    libraryAssert_(args.consent==='CONFIRM'&&next.review);
+    const result=masterResult(next);
+    libraryAssert_(result.facts.length&&chosenVersions(next).length);
+    const used=new Set(result.facts.flatMap(f=>f.sources.map(s=>s.version)));
+    libraryAssert_(chosenVersions(next).some(v=>used.has(v.id)));
+    next.master={...result,reviewed:chosenVersions(next).map(v=>v.id).filter(id=>used.has(id)),confirmedAt:new Date().toISOString()};
+   }else next.master=null;
    return libraryWrite_(ctx,next);
   }
   if(action==='upload'||action==='download'||action==='trash'){
@@ -201,4 +218,62 @@ function libraryRequest(action,args={}){
   if(/^(Another window|Library capacity|Invalid library|Use a separate|Use a new blank|Profile storage|Enter the corrected)/.test(e.message))throw e;
   throw Error('Check private storage, access and available space. Reopen to verify the last save.');
  }finally{lock.releaseLock();}
+}
+
+// Preserve the first pre-upgrade snapshot until explicit removal. Later analyses
+// alternate separate recovery columns. Nothing runs during a read-only open.
+function snapshotKey_(first){return first?'JR31_BASE':'JR31_LAST';}
+function snapshotRead_(ctx,first){
+ const {store}=ctx;
+ const p=JSON.parse(store.props.getProperty(snapshotKey_(first))||'null');
+ libraryAssert_(p&&p.tab===store.sheet.getSheetId()&&p.book===store.book.getId()&&[7,8,9].includes(p.col));
+ const raw=store.sheet.getRange(2,p.col,p.count,1).getValues().map(([v])=>v.slice(6)).join('');
+ libraryAssert_(libraryHash_(raw)===p.hash);
+ return JSON.parse(raw);
+}
+function snapshotSave_(ctx,first){
+ const {store,db}=ctx,key=snapshotKey_(first);
+ const old=JSON.parse(store.props.getProperty(key)||'null');
+ if(old&&first){snapshotRead_(ctx,true);return;}
+ const col=first?7:old?.col===8?9:8;
+ const raw=JSON.stringify(db);
+ const rows=raw.match(/[\s\S]{1,20000}/gu).map(x=>['~JR31:'+x]);
+ const area=store.sheet.getRange(2,col,150,1);
+ libraryAssert_(area.getValues().every(([v])=>!v||String(v).startsWith('~JR31:'))&&area.getFormulas().every(([f])=>!f));
+ area.clearContent();
+ const range=store.sheet.getRange(2,col,rows.length,1);
+ range.setValues(rows);SpreadsheetApp.flush();
+ libraryAssert_(range.getValues().map(([v])=>v.slice(6)).join('')===raw);
+ store.props.setProperty(key,JSON.stringify({book:store.book.getId(),tab:store.sheet.getSheetId(),col,count:rows.length,hash:libraryHash_(raw)}));
+ snapshotRead_(ctx,first);
+}
+function reviewUpgrade_(ctx,action,args){
+ const {db,store}=ctx;
+ const next=JSON.parse(JSON.stringify(db));
+ if(action==='verify'){
+  const v=db.records.flatMap(r=>r.versions).find(x=>x.id===args.version);
+  libraryAssert_(v?.original);
+  return libraryDrive_(store,'verify',{version:v.id,hash:v.hash});
+ }
+ if(action==='undoAnalysis'){
+  libraryAssert_(args.consent==='RESTORE');
+  const prior=snapshotRead_(ctx,args.first===true);
+  // Don't orphan originals, resurrect deletions or silently lose new versions.
+  const refs=d=>JSON.stringify(d.records.map(r=>[r.id,...r.versions.map(v=>[v.id,v.hash,v.original])]));
+  libraryAssert_(refs(prior)===refs(db)&&!db.checkpoints.length);
+  libraryValidate_(prior);
+  return libraryWrite_(ctx,prior);
+ }
+ if(action==='attach'){
+  const v=next.records.flatMap(r=>r.versions).find(x=>x.id===args.version);
+  libraryAssert_(v&&!v.original&&v.hash&&v.hash===args.hash&&args.consent==='ATTACH');
+  libraryDrive_(store,'upload',{version:v.id,format:v.format,hash:v.hash,data:args.data});
+  v.original=true;
+ }else{
+  libraryAssert_(args.consent==='REANALYZE'&&Array.isArray(args.ids));
+  if(!applyAnalysis(next,args.ids))return db.revision;
+  snapshotSave_(ctx,true);snapshotSave_(ctx,false);
+ }
+ libraryValidate_(next);
+ return libraryWrite_(ctx,next);
 }

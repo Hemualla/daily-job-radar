@@ -17,7 +17,7 @@ import urllib.request
 import webbrowser
 
 REPO = "Hemualla/daily-job-radar"
-BRANCH = "development/phase-3c-multi-resume"
+BRANCH = "development/phase-3c1-resume-intelligence"
 FILES = {"multi": "deployment/multi/Code.gs", "pilot": "deployment/pilot/Code.gs", "full": "Code.gs"}
 HOME = Path.home()/".daily-job-radar"
 SCOPE = "https://www.googleapis.com/auth/script.projects"
@@ -209,9 +209,10 @@ def replacement(files, source, kind):
                 "Expected a server file named Code.")
         old = current["source"]
         if kind == "multi":
-            require("function openLibrary()" in old or
+            require(digest(old.encode()) in (digest(source.encode()),
+                    "949d89d3ddf86eac189d6d6778e2aeb08108d752df9d1c7c01950a071a73ded6") or
                     re.fullmatch(r"\s*(?:function\s+myFunction\s*\(\s*\)\s*\{\s*\})?\s*", old),
-                    "Use a fresh multi project. Existing application detected.")
+                    "Expected the exact Phase 3C release, this release, or a fresh multi project. Check for edits.")
         else:
             require("function openLibrary()" not in old, "Do not replace the multi pilot.")
         require(not ("function checkOnboardingPilot()" in old and kind == "full" or

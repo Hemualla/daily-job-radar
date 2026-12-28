@@ -128,6 +128,8 @@ class Tests(unittest.TestCase):
             return [dict(name="appsscript", type="JSON", source=o.json.dumps(config)),
                     dict(name="Code", type="SERVER_JS", source=old)]
         self.assertRaises(o.Stop, o.replacement, content(ARTIFACT), source, "multi")
+        self.assertRaises(o.Stop, o.replacement, content(source+"\n// user edit"), source, "multi")
+        self.assertIn(content()[0], o.replacement(content(source), source, "multi"))
         self.assertRaises(o.Stop, o.replacement, content(source), ARTIFACT, "pilot")
         self.assertRaises(o.Stop, o.validate_artifact, ARTIFACT.encode(), "multi")
         self.assertIn(content()[0], o.replacement(content(), source, "multi"))
