@@ -1,5 +1,9 @@
 # Architecture review · 28 December 2026 IST
 
+### Phase 3C.1
+
+[Analysis](../multi/analysis.js) runs in the dialog and inside the locked reanalysis operation. [Views](../multi/views.js) separate rendering from [interaction](../multi/ui.js). The shared [model](../multi/model.js) computes preview and approved facts from scoped selections. Current storage remains in place. For planned 3D evaluate a private landing surface or ordinary non-storage tab as the active view. Hiding internal tabs is cosmetic. Retain document access control, private backups and independent cloud execution. No deployment or Sheet layout changes here.
+
 ## Phase 3C implementation
 
 The [multi target](PHASE_3C_REPORT.md) derives from the previous isolated artifact and adds multi/model.js, store.gs and a browser view. It uses the existing parser with additional bounds. The Advanced Drive adapter creates owner-only root files with app properties instead of relying on a shared folder. Deployment remains separate. The following review describes the earlier architecture and roadmap.

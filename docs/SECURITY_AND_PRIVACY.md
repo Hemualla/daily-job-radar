@@ -1,5 +1,9 @@
 # Security and privacy across phases
 
+### Phase 3C.1
+
+Opening the library reads existing storage without initializing it. Reanalysis requires explicit consent and revision checks. Snapshots in G–I contain private data and persist independently of ordinary record deletion. Do not share the Sheet or treat hidden cells as access controls. Attaching originals requires explicit permission, existing file fingerprint and verified private ownership. No additional runtime scopes. [Recovery and retention](PHASE_3C1_UPGRADE.md).
+
 The [multi pilot](PHASE_3C_DEPLOYMENT.md) accepts only current-document and UI permissions plus optional drive.file with Drive v3. File checks require owner-only permission metadata and a matching SHA-256. User ownership and privacy of the Sheet must be checked manually. Do not share exports. Removing a library record does not erase older schema 1 slots, backups, revision history or Drive trash.
 
 Apply SAFE-01 through SAFE-03 and SEC-01 through SEC-04 at every change. This is a design and review policy. [Current profile behavior](PROFILE_PRIVACY.md) and [deployment safeguards](DEPLOYMENT_SECURITY.md) describe implemented controls.

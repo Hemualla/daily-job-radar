@@ -1,6 +1,14 @@
 # Project status · 28 December 2026 IST
 
-**Active handoff · Phase 3C** on development/phase-3c-multi-resume from b93e720. [Implementation report](PHASE_3C_REPORT.md) and [owner verification](PHASE_3C_DEPLOYMENT.md). All development and testing here was isolated. No Google deployment, schedules or Phase 4. The previous 072b701 Google pilot baseline is preserved.
+**Active handoff · Phase 3C.1 · development/phase-3c1-resume-intelligence** from [58131a4](https://github.com/Hemualla/daily-job-radar/commit/58131a4c2c268e3aaa8f8c32b74c39931615fb25). [Implementation report](PHASE_3C1_REPORT.md) and [upgrade guide](PHASE_3C1_UPGRADE.md). No live upgrade authorized. Stop before 3D and 4.
+
+### Owner-reported Phase 3C evidence
+
+The owner reports a successful isolated deployment, seven actual résumés imported as seven separate records and a saved draft at revision 14. AI/ML detected Machine Learning and Deep Learning but preselected tentative domains including Backend, Data Analytics and Research and Development. The cloud variant showed DevOps, Site Reliability Engineering, Backend and Business Intelligence while missing Cloud Engineering. The security variant showed Backend and Site Reliability Engineering while missing Cybersecurity.
+
+The owner also reported repetitive confirmations, repeated review of shared information, a zero-fact master without clear guidance, excessive scrolling and terminology, comma-only domain entry and missing consolidated comparison. No private documents were accessed here. These observations establish initial Phase 3C use only. Preserve the installed state until separately authorized.
+
+**Historical Phase 3C handoff** on development/phase-3c-multi-resume from b93e720. [Implementation report](PHASE_3C_REPORT.md) and [owner verification](PHASE_3C_DEPLOYMENT.md). All development and testing here was isolated. No Google deployment, schedules or Phase 4. The previous 072b701 Google pilot baseline is preserved.
 
 ## Evidence by boundary
 

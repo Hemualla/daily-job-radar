@@ -1,5 +1,7 @@
 # Updating Daily Job Radar from GitHub
 
+For **Phase 3C.1** use the [in-place upgrade guide](PHASE_3C1_UPGRADE.md) with the existing multi target. Earlier setup and fresh-target instructions below describe earlier releases.
+
 **Phase 3C** uses a separately pinned [multi release procedure](PHASE_3C_DEPLOYMENT.md). The instructions below apply to the historical Phase 3B utility and checkout only. Do not reuse the original pilot target.
 
 Phase 3B updates editable Apps Script HEAD and saves a numbered Google version. It neither publishes a web app nor executes the uploaded script. The [isolated package](PHASE_3B_DEPLOYMENT.md) remains the first target. Its manual copy instructions are optional.

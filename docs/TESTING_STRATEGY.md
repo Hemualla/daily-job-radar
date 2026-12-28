@@ -1,5 +1,7 @@
 # Validation and evidence
 
+Run [context and upgrade tests](../tests/intelligence.test.cjs) with the standard Node suite. [Held-out evaluation](../tests/evaluation.test.cjs) reports exact denominators and abstentions. Do not tune to this set. Collect a new holdout for any future model revision. Run python3 tests/browser_library.py against the rebuilt artifact. Pass docs/screens31 only when refreshing synthetic screenshots. See [results](PHASE_3C1_REPORT.md).
+
 For [Phase 3C](PHASE_3C_REPORT.md) also run `node multi/build.cjs --check`, `python3 tests/browser_profile.py deployment/multi/Code.gs` and `python3 tests/browser_library.py`. Supply an output directory as the last argument to the library test only to regenerate synthetic screenshots.
 
 Use the [checklist](FEATURE_CHECKLIST.md) test and acceptance columns for each change. Record commit, environment, fixture set, failures, limits and evidence source in the handoff. A build proves source reproducibility. A simulated bridge proves controlled behavior. A deployed version proves source delivery. Only observed behavior supports live verification, and owner acceptance requires a separate decision.

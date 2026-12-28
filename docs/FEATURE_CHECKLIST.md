@@ -2,7 +2,7 @@
 
 [Phase 3C evidence](PHASE_3C_REPORT.md) covers RES-01 through RES-08 with synthetic inputs and service doubles. Live file storage, restore and Google acceptance remain open.
 
-62 stable requirements, one per row. Each row groups related acceptance details under one ID. Never renumber, reuse retired IDs or count individual examples as separate releases. [Master roadmap](MASTER_ROADMAP.md) defines sequence and business rules. [Progress](PROGRESS.md) links the evidence.
+67 stable requirements, one per row. Each row groups related acceptance details under one ID. Never renumber, reuse retired IDs or count individual examples as separate releases. [Master roadmap](MASTER_ROADMAP.md) defines sequence and business rules. [Progress](PROGRESS.md) links the evidence.
 
 H means essential, M means important, O means optional. Dependencies identify capabilities, not permission to start. A dash means no internal prerequisite. All phases inherit SAFE controls and incremental security tests. Phase 13 dependencies are for final evaluation only.
 
@@ -41,6 +41,16 @@ H means essential, M means important, O means optional. Dependencies identify ca
 | RES-06 | 3C | H | RES-05 | Tested with simulations | Parsing confidence. Detection of incomplete or unreadable documents. Manual corrections. Source provenance for extracted facts. | Unreadable input never becomes confirmed evidence | Scan, truncation and corrected excerpt cases | No guaranteed OCR |
 | RES-07 | 3C | H | RES-06 | Tested with simulations | Master candidate profile. Cross-resume conflict detection. User confirmation of conflicting information. Individual resume information preserved independently. | Only confirmed facts enter master, originals unchanged | Conflicting dates, equivalent skills and unresolved claims | Requires user decisions |
 | RES-08 | 3C | H | BASE-04 | Tested with simulations | Resume import, export and recovery. Backward compatibility with single-resume profiles. | Round trip and restart preserve v1, drafts and applications | Restore to fresh test copy and interrupt migration | Absent originals cannot be reconstructed |
+
+## Intelligence and interface foundation · 3C.1 and 3D
+
+| ID | Phase | Priority | Depends on | Status | Requirement | Acceptance | Test | Limitation |
+|---|---|---|---|---|---|---|---|---|
+| INTEL-01 | 3C.1 | H | RES-04 | Tested with simulations | Contextual classification and explanations | Abstain on weak signals, cap proposed roles and show contradictions | Seven variants and 40 held-out snippets | 87.5% primary, below target |
+| INTEL-02 | 3C.1 | H | RES-07 | Tested with simulations | Shared review, comparison and bulk approval | Exclude unselected versions and unresolved facts | Empty, partial and seven-version browser flows | Manual review required |
+| INTEL-03 | 3C.1 | H | RES-08 | Tested with simulations | Re-analysis and backup | Preserve IDs, overrides and prior confirmations | Revision 14, interruption and rollback | Reuses stored text only |
+| INTEL-04 | 3C.1 | H | RES-02 | Tested with simulations | Original attachment and verification | Require matching digest and private access | Mismatch, denial and successful attach | Google grant unverified |
+| SHELL-01 | 3D | M | INTEL-02 | Planned | Evaluate private unified interface | Demonstrate isolated responsive navigation and cloud compatibility for ₹0 | Desktop, mobile and separate accounts | No phase authorization |
 
 ## Matching · 4
 

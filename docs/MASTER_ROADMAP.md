@@ -1,6 +1,6 @@
 # Daily Job Radar · Master roadmap
 
-**28 December 2026 IST · Phase 3C implementation complete for isolated testing.** No deployment or Phase 4 authorization. This file alone defines phase order and scope. The [checklist](FEATURE_CHECKLIST.md) supplies binding feature details and tests. [Progress](PROGRESS.md) records evidence. Historical plans and earlier holds do not grant authority to build, deploy, merge or schedule.
+**28 December 2026 IST · Phase 3C.1 prepared for owner review.** No upgrade, Phase 3D or Phase 4 authorization. This file alone defines phase order and scope. The [checklist](FEATURE_CHECKLIST.md) supplies binding feature details and tests. [Progress](PROGRESS.md) records evidence. Historical plans and earlier holds do not grant authority to build, deploy, merge or schedule.
 
 ## Baseline and next decision
 
@@ -12,6 +12,10 @@
 | 3B | Separate pilot bundle and approved GitHub-to-Apps-Script updates. Owner verified Google version 1 and Sheets dialog launch. |
 | 3B.1 | Consolidate requirements, constraints, evidence and handoff. Leave deployed source intact. |
 | 3C · RES | [Multi-résumé specification](NEXT_PHASE.md). Import seven together and add more, retain originals, reconcile evidence into a confirmed master and prove reversible migration. |
+| 3C.1 · INTEL | [Contextual analysis and five-step review](PHASE_3C1_REPORT.md). Keep the same private target. Require evidence-preserving reanalysis and one explicit approval. |
+| 3D · SHELL | Planned unified application UI foundation. Evaluate a private full-screen experience, responsive navigation, overview, reusable components, library integration and settings. Separate storage from visible views while preserving cloud schedules, access controls and ₹0 operation. |
+
+Phase 3D is an evaluation and interface foundation. Detailed tracking and analytics remain in their existing later phases. No browser assistant or matching work is included.
 
 ## Matching and eligibility
 

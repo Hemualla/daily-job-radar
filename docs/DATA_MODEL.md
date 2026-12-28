@@ -1,5 +1,9 @@
 # Logical data model · proposed
 
+### Phase 3C.1 compatibility
+
+Schema 2 remains readable. An optional review object contains selected current version IDs and required preference keys. The decision signature includes normalized options and their contributing IDs. Changed evidence defers an existing decision until reviewed. Master facts store provenance. The reviewed ID list only indicates participation, never blanket approval of every field. Suggestions add evidence area, excerpt, count, role priority, filename support and contradictions. Library backups use verified snapshots in reserved columns G–I. [Restore rules](PHASE_3C1_UPGRADE.md) apply before reverting to old code.
+
 ## Schema 2 in the isolated pilot
 
 RADAR_LIBRARY_V2 stores a document-bound pointer and hash. Private profile columns E and F alternate staged snapshots with a safe text prefix and readback before pointer publication. A–D remain schema 1. Records own stable IDs, active pointers, display name, archive state and version arrays. Each version holds source metadata, original hash, extracted text, facts, suggestions, chosen domains and review status. App properties link an optional Drive original by installation digest and version ID. Checkpoints store metadata only. Removed version IDs preserve future references. Manual facts, decisions, preferences and confirmed master provenance remain separate. See [limitations](PHASE_3C_REPORT.md). The remaining logical entities below are design targets.

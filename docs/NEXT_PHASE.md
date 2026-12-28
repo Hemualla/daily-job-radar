@@ -1,6 +1,10 @@
 # Phase 3C specification · multi-résumé management
 
-**Implementation handoff.** See [actual behavior and deviations](PHASE_3C_REPORT.md). The specification below preserves the original design. Next gate is separately approved [isolated live verification](PHASE_3C_DEPLOYMENT.md) with synthetic data. Stop before Phase 4. Covers RES-01 through RES-08 in the [checklist](FEATURE_CHECKLIST.md). Preserve the verified pilot and both existing build targets. This scope ends at reviewed candidate data. Ranking jobs belongs to Phase 4.
+**Phase 3C.1 handoff.** First review [measured results](PHASE_3C1_REPORT.md). After separate permission follow the [in-place upgrade](PHASE_3C1_UPGRADE.md) and check revision 14 before any new writes. Phase 3D is planned only. Evaluate a private full-screen application, responsive navigation, overview, settings, shared components, résumé management and technical storage separation within the existing free cloud execution model. No Phase 4 work.
+
+## Historical Phase 3C specification
+
+**Implementation handoff.** See [actual behavior and deviations](PHASE_3C_REPORT.md). The specification below preserves the original design. Original [isolated verification](PHASE_3C_DEPLOYMENT.md) instructions are retained for history. Stop before Phase 4. Covers RES-01 through RES-08 in the [checklist](FEATURE_CHECKLIST.md). Preserve the verified pilot and both existing build targets. This scope ends at reviewed candidate data. Ranking jobs belongs to Phase 4.
 
 ## Interface and workflow
 

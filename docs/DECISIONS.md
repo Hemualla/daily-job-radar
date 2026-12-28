@@ -1,5 +1,9 @@
 # Phase 3B.1 · 28 December 2026 IST
 
+### Phase 3C.1
+
+Keep the existing private target and access boundary. Separate automatic proposals from explicit master approval. Do not reparse old files on open or discard manual changes. Use distinctive contextual evidence and conservative abstention. Keep future 3D separate from matching.
+
 ## Phase 3C implementation
 
 Use an independent generated target and a new bound test document. Keep prior bundles byte-identical. Prefer optional app-created root files with owner permission checks and per-file consent. Fall back to local custody. Schema 2 never overwrites v1, and restored records require fresh confirmation. See [implementation evidence](PHASE_3C_REPORT.md).

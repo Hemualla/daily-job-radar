@@ -1,5 +1,7 @@
 # Isolated multi-résumé pilot · owner runbook
 
+For **Phase 3C.1** use the [in-place upgrade guide](PHASE_3C1_UPGRADE.md) with the existing multi target. Earlier setup and fresh-target instructions below describe earlier releases.
+
 **Prepared only. Wait for separate approval.** Leave the original version 1 pilot and production alone. Use synthetic documents first. Neither this release nor this guide runs a schedule.
 
 ## Build and verify

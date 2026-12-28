@@ -1,5 +1,7 @@
 # One-time owner setup
 
+For **Phase 3C.1** use the [in-place upgrade guide](PHASE_3C1_UPGRADE.md) with the existing multi target. Earlier setup and fresh-target instructions below describe earlier releases.
+
 For Phase 3C keep this original owner setup separate and follow the [multi runbook](PHASE_3C_DEPLOYMENT.md) for the new pin, target and optional runtime consent.
 
 Use a private desktop account with Python 3.10+ on Linux or macOS. No pip, clasp, GitHub login or background service is needed on that device. Keep credentials and identifiers off GitHub, Codex and chat.
