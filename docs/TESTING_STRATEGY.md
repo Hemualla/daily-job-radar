@@ -1,5 +1,7 @@
 # Validation and evidence
 
+For [Phase 3C](PHASE_3C_REPORT.md) also run `node multi/build.cjs --check`, `python3 tests/browser_profile.py deployment/multi/Code.gs` and `python3 tests/browser_library.py`. Supply an output directory as the last argument to the library test only to regenerate synthetic screenshots.
+
 Use the [checklist](FEATURE_CHECKLIST.md) test and acceptance columns for each change. Record commit, environment, fixture set, failures, limits and evidence source in the handoff. A build proves source reproducibility. A simulated bridge proves controlled behavior. A deployed version proves source delivery. Only observed behavior supports live verification, and owner acceptance requires a separate decision.
 
 ## Offline regression from repository root

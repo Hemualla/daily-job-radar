@@ -1,6 +1,6 @@
 # Phase 3C specification · multi-résumé management
 
-**Planned, awaiting explicit authorization.** Covers RES-01 through RES-08 in the [checklist](FEATURE_CHECKLIST.md). Preserve the verified pilot and both existing build targets. This scope ends at reviewed candidate data. Ranking jobs belongs to Phase 4.
+**Implementation handoff.** See [actual behavior and deviations](PHASE_3C_REPORT.md). The specification below preserves the original design. Next gate is separately approved [isolated live verification](PHASE_3C_DEPLOYMENT.md) with synthetic data. Stop before Phase 4. Covers RES-01 through RES-08 in the [checklist](FEATURE_CHECKLIST.md). Preserve the verified pilot and both existing build targets. This scope ends at reviewed candidate data. Ranking jobs belongs to Phase 4.
 
 ## Interface and workflow
 

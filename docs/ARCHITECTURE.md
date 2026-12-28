@@ -1,5 +1,9 @@
 # Architecture review · 28 December 2026 IST
 
+## Phase 3C implementation
+
+The [multi target](PHASE_3C_REPORT.md) derives from the previous isolated artifact and adds multi/model.js, store.gs and a browser view. It uses the existing parser with additional bounds. The Advanced Drive adapter creates owner-only root files with app properties instead of relying on a shared folder. Deployment remains separate. The following review describes the earlier architecture and roadmap.
+
 Keep the bound Apps Script and private Sheets design for a measured personal workload. [Original alternatives](https://github.com/Hemualla/daily-job-radar/blob/072b701faf4f1f3caab614b09b4be8c169d804f0/docs/ARCHITECTURE.md) and [capacity evidence](TECHNICAL_LIMITATIONS.md) explain the choice. No independent hosted Python scheduler has cleared all free and privacy constraints.
 
 ## Current boundaries

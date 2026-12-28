@@ -1,5 +1,7 @@
 # Feature checklist
 
+[Phase 3C evidence](PHASE_3C_REPORT.md) covers RES-01 through RES-08 with synthetic inputs and service doubles. Live file storage, restore and Google acceptance remain open.
+
 62 stable requirements, one per row. Each row groups related acceptance details under one ID. Never renumber, reuse retired IDs or count individual examples as separate releases. [Master roadmap](MASTER_ROADMAP.md) defines sequence and business rules. [Progress](PROGRESS.md) links the evidence.
 
 H means essential, M means important, O means optional. Dependencies identify capabilities, not permission to start. A dash means no internal prerequisite. All phases inherit SAFE controls and incremental security tests. Phase 13 dependencies are for final evaluation only.
@@ -31,14 +33,14 @@ H means essential, M means important, O means optional. Dependencies identify ca
 
 | ID | Phase | Priority | Depends on | Status | Requirement | Acceptance | Test | Limitation |
 |---|---|---|---|---|---|---|---|---|
-| RES-01 | 3C | H | BASE-06 | Planned | Multiple simultaneous resume uploads. Support at least seven resume versions. Avoid hardcoding a seven-resume limit. PDF, DOCX and TXT support. | Seven mixed files accepted in one selection and an eighth can be added | Batch, size boundary and reordered retry | Device memory |
-| RES-02 | 3C | H | RES-01 | Planned | Original file preservation. Private Google Drive storage. Resume preview. | Reopened bytes match original digest and preview is inert | Denied grant, quota and byte comparison | Free storage varies |
-| RES-03 | 3C | H | RES-02 | Planned | Resume naming and renaming. Replacement and archiving. Safe deletion with confirmation. Resume version history. Duplicate detection. | Duplicate prompts, replace appends, cancel preserves all references | Rename, replace, archive, cancel and confirm deletion | Trash retention |
-| RES-05 | 3C | H | RES-01 | Planned | Skills extraction. Education extraction. Projects extraction. Certifications extraction. Internship and experience extraction. Achievement extraction. Portfolio and professional links. | Facts remain attached to the right document | Compare each section to labeled mixed-format examples | Text order and omissions |
-| RES-04 | 3C | H | RES-05 | Planned | Automatic domain identification. Multiple domains per resume. Manual domain correction. | Hybrid document retains two labels and manual edits | Ambiguous and corrected domain fixtures | Dictionary bias |
-| RES-06 | 3C | H | RES-05 | Planned | Parsing confidence. Detection of incomplete or unreadable documents. Manual corrections. Source provenance for extracted facts. | Unreadable input never becomes confirmed evidence | Scan, truncation and corrected excerpt cases | No guaranteed OCR |
-| RES-07 | 3C | H | RES-06 | Planned | Master candidate profile. Cross-resume conflict detection. User confirmation of conflicting information. Individual resume information preserved independently. | Only confirmed facts enter master, originals unchanged | Conflicting dates, equivalent skills and unresolved claims | Requires user decisions |
-| RES-08 | 3C | H | BASE-04 | Planned | Resume import, export and recovery. Backward compatibility with single-resume profiles. | Round trip and restart preserve v1, drafts and applications | Restore to fresh test copy and interrupt migration | Absent originals cannot be reconstructed |
+| RES-01 | 3C | H | BASE-06 | Tested with simulations | Multiple simultaneous resume uploads. Support at least seven resume versions. Avoid hardcoding a seven-resume limit. PDF, DOCX and TXT support. | Seven mixed files accepted in one selection and an eighth can be added | Batch, size boundary and reordered retry | Device memory |
+| RES-02 | 3C | H | RES-01 | Tested with simulations | Original file preservation. Private Google Drive storage. Resume preview. | Reopened bytes match original digest and preview is inert | Denied grant, quota and byte comparison | Free storage varies |
+| RES-03 | 3C | H | RES-02 | Tested with simulations | Resume naming and renaming. Replacement and archiving. Safe deletion with confirmation. Resume version history. Duplicate detection. | Duplicate prompts, replace appends, cancel preserves all references | Rename, replace, archive, cancel and confirm deletion | Trash retention |
+| RES-05 | 3C | H | RES-01 | Tested with simulations | Skills extraction. Education extraction. Projects extraction. Certifications extraction. Internship and experience extraction. Achievement extraction. Portfolio and professional links. | Facts remain attached to the right document | Compare each section to labeled mixed-format examples | Text order and omissions |
+| RES-04 | 3C | H | RES-05 | Tested with simulations | Automatic domain identification. Multiple domains per resume. Manual domain correction. | Hybrid document retains two labels and manual edits | Ambiguous and corrected domain fixtures | Dictionary bias |
+| RES-06 | 3C | H | RES-05 | Tested with simulations | Parsing confidence. Detection of incomplete or unreadable documents. Manual corrections. Source provenance for extracted facts. | Unreadable input never becomes confirmed evidence | Scan, truncation and corrected excerpt cases | No guaranteed OCR |
+| RES-07 | 3C | H | RES-06 | Tested with simulations | Master candidate profile. Cross-resume conflict detection. User confirmation of conflicting information. Individual resume information preserved independently. | Only confirmed facts enter master, originals unchanged | Conflicting dates, equivalent skills and unresolved claims | Requires user decisions |
+| RES-08 | 3C | H | BASE-04 | Tested with simulations | Resume import, export and recovery. Backward compatibility with single-resume profiles. | Round trip and restart preserve v1, drafts and applications | Restore to fresh test copy and interrupt migration | Absent originals cannot be reconstructed |
 
 ## Matching · 4
 

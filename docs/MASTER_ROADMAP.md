@@ -1,6 +1,6 @@
 # Daily Job Radar · Master roadmap
 
-**28 December 2026 IST · Phase 3B.1 is documentation only. Stop here.** Phase 3C requires explicit approval. This file alone defines phase order and scope. The [checklist](FEATURE_CHECKLIST.md) supplies binding feature details and tests. [Progress](PROGRESS.md) records evidence. Historical plans and earlier holds do not grant authority to build, deploy, merge or schedule.
+**28 December 2026 IST · Phase 3C implementation complete for isolated testing.** No deployment or Phase 4 authorization. This file alone defines phase order and scope. The [checklist](FEATURE_CHECKLIST.md) supplies binding feature details and tests. [Progress](PROGRESS.md) records evidence. Historical plans and earlier holds do not grant authority to build, deploy, merge or schedule.
 
 ## Baseline and next decision
 

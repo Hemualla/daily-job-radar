@@ -1,5 +1,9 @@
 # Phase 3B.1 · 28 December 2026 IST
 
+## Phase 3C implementation
+
+Use an independent generated target and a new bound test document. Keep prior bundles byte-identical. Prefer optional app-created root files with owner permission checks and per-file consent. Fall back to local custody. Schema 2 never overwrites v1, and restored records require fresh confirmation. See [implementation evidence](PHASE_3C_REPORT.md).
+
 [Master roadmap](MASTER_ROADMAP.md) supersedes prior phase sequences. Preserve the owner-verified single-résumé deployment. [Phase 3C](NEXT_PHASE.md) precedes matching so each recommendation can identify an exact document and its evidence. Prefer per-file Drive access subject to a separate permission test. Expand coverage by marginal relevant vacancies per measured budget. No application, Google or billing changes authorized.
 
 ## Historical decisions in reverse order

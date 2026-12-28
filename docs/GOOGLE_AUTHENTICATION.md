@@ -1,5 +1,7 @@
 # One-time owner setup
 
+For Phase 3C keep this original owner setup separate and follow the [multi runbook](PHASE_3C_DEPLOYMENT.md) for the new pin, target and optional runtime consent.
+
 Use a private desktop account with Python 3.10+ on Linux or macOS. No pip, clasp, GitHub login or background service is needed on that device. Keep credentials and identifiers off GitHub, Codex and chat.
 
 1. In [Google Cloud Console](https://console.cloud.google.com/projectcreate) select or create a dedicated unbilled project for the OAuth client. Enable [Google Apps Script API](https://console.cloud.google.com/apis/library/script.googleapis.com) in that project. Use [Standard tier](https://developers.google.com/workspace/guides/quota-pricing) only. Decline trials and stop if billing or a card is required. No change to the bound script's associated Cloud project is needed for source management.

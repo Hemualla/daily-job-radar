@@ -1,5 +1,9 @@
 # Logical data model · proposed
 
+## Schema 2 in the isolated pilot
+
+RADAR_LIBRARY_V2 stores a document-bound pointer and hash. Private profile columns E and F alternate staged snapshots with a safe text prefix and readback before pointer publication. A–D remain schema 1. Records own stable IDs, active pointers, display name, archive state and version arrays. Each version holds source metadata, original hash, extracted text, facts, suggestions, chosen domains and review status. App properties link an optional Drive original by installation digest and version ID. Checkpoints store metadata only. Removed version IDs preserve future references. Manual facts, decisions, preferences and confirmed master provenance remain separate. See [limitations](PHASE_3C_REPORT.md). The remaining logical entities below are design targets.
+
 [Existing schema 1](PROFILE_SCHEMA.md), [profile slots](PROFILE_STORAGE.md) and [engine tables](STORAGE_ARCHITECTURE.md) remain the current contracts. The following records describe target relationships, not installed tabs. Scope every key and lookup to one installation. Use opaque stable IDs, UTC instants with source timezone and precision, schema revision and optimistic write revision. Null means unknown. Keep private identifiers out of public code and diagnostics.
 
 | Record and primary key | Relationships and proposed fields | Integrity rule |

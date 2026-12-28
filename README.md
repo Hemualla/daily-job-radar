@@ -1,10 +1,16 @@
 # Daily Job Radar V2
 
-## Phase 3B.1 · documentation handoff
+## Phase 3C · isolated résumé library
+
+[Implementation and screenshots](docs/PHASE_3C_REPORT.md) · [Owner verification](docs/PHASE_3C_DEPLOYMENT.md) · [Multi pilot](deployment/multi/Code.gs)
+
+The separate library accepts multiple PDF, DOCX and UTF-8 TXT files, keeps per-version evidence and builds a reviewed master profile. Rebuild with `node multi/build.cjs` after the Phase 3B pilot build. The new bundle has passed simulated integration checks. It has not been installed in Google. Keep the existing Google version 1 pilot intact.
+
+## Project records
 
 [Master roadmap](docs/MASTER_ROADMAP.md) · [Progress and owner evidence](docs/PROGRESS.md) · [Requirements](docs/PRODUCT_REQUIREMENTS.md) · [Feature checklist](docs/FEATURE_CHECKLIST.md) · [Architecture](docs/ARCHITECTURE.md) · [Testing](docs/TESTING_STRATEGY.md)
 
-The owner verified deployment of the isolated single-résumé pilot as Google script version 1. Open **Job Radar pilot → Open or resume onboarding** from the bound spreadsheet. Direct editor launch produced a context error. Extraction accuracy and profile persistence still need evidence. [Phase 3C](docs/NEXT_PHASE.md) is planned and awaits authorization.
+The owner verified deployment of the isolated single-résumé pilot as Google script version 1. Open **Job Radar pilot → Open or resume onboarding** from the bound spreadsheet. Direct editor launch produced a context error. Extraction accuracy and profile persistence still need evidence. [Phase 3C](docs/NEXT_PHASE.md) awaits isolated live verification.
 
 For a fresh isolated test see the [pilot guide](docs/PHASE_3B_DEPLOYMENT.md). The pilot omits discovery and scheduling. Use the [approved updater](docs/AUTOMATED_DEPLOYMENT.md) for authorized releases. Keep the existing pilot intact.
 
