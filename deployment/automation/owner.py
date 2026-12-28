@@ -17,8 +17,8 @@ import urllib.request
 import webbrowser
 
 REPO = "Hemualla/daily-job-radar"
-BRANCH = "development/phase-3b-deployment"
-FILES = {"pilot": "deployment/pilot/Code.gs", "full": "Code.gs"}
+BRANCH = "development/phase-3c-multi-resume"
+FILES = {"multi": "deployment/multi/Code.gs", "pilot": "deployment/pilot/Code.gs", "full": "Code.gs"}
 HOME = Path.home()/".daily-job-radar"
 SCOPE = "https://www.googleapis.com/auth/script.projects"
 API = "https://script.googleapis.com/v1/projects/"
@@ -55,9 +55,10 @@ def validate_artifact(data, kind):
             and "function runOnboardingPilot()" in source
             and "function radarDialogSource_()" in source
             and "/*BUNDLE*/" not in source, "Incomplete installation artifact.")
-    if kind == "pilot":
+    require(("function openLibrary()" in source) == (kind == "multi"), "Wrong pilot generation.")
+    if kind in ("pilot", "multi"):
         require("function checkOnboardingPilot()" in source and
-                not re.search(r"\b(UrlFetchApp|ScriptApp|startRadar|setupRadar)\b", source),
+                not re.search(r"\b(UrlFetchApp|ScriptApp|DriveApp|GmailApp|MailApp|startRadar|setupRadar)\b", source),
                 "Unexpected pilot capabilities.")
     else:
         require("function setupRadar()" in source and "function refreshRadar()" in source,
@@ -193,10 +194,26 @@ def replacement(files, source, kind):
     manifest = json.loads(next(f["source"] for f in items if f["name"] == "appsscript"))
     require(manifest.get("runtimeVersion") == "V8", "Enable the V8 runtime before deploying.")
     current = next((f for f in items if f["name"].casefold() == "code"), None)
+    if kind == "multi":
+        require(all(f["name"] in ("appsscript", "Code") for f in items), "Use a dedicated blank project.")
+        scopes = {"https://www.googleapis.com/auth/"+s for s in ("spreadsheets.currentonly", "script.container.ui")}
+        services = manifest.get("dependencies", {}).get("enabledAdvancedServices", [])
+        if services:
+            require(services == [{"userSymbol": "Drive", "serviceId": "drive", "version": "v3"}],
+                    "Only optional Drive v3 is supported.")
+            scopes.add("https://www.googleapis.com/auth/drive.file")
+        require(set(manifest.get("oauthScopes", [])) == scopes and not manifest.get("dependencies", {}).get("libraries"),
+                "Review the multi pilot manifest and exact scopes first.")
     if current:
         require(current["name"] == "Code" and current["type"] == "SERVER_JS",
                 "Expected a server file named Code.")
         old = current["source"]
+        if kind == "multi":
+            require("function openLibrary()" in old or
+                    re.fullmatch(r"\s*(?:function\s+myFunction\s*\(\s*\)\s*\{\s*\})?\s*", old),
+                    "Use a fresh multi project. Existing application detected.")
+        else:
+            require("function openLibrary()" not in old, "Do not replace the multi pilot.")
         require(not ("function checkOnboardingPilot()" in old and kind == "full" or
                      "function setupRadar()" in old and kind == "pilot"),
                 "Pilot and full projects must stay separate.")

@@ -31,7 +31,7 @@ def prepare(sha, kind):
         if tip != sha:
             raise ValueError("SHA must equal the reviewed branch tip. No project code ran.")
         run("git", "checkout", "-q", "--detach", sha)
-        for builder in ["build.cjs", "deployment/build.cjs"]:
+        for builder in ["build.cjs", "deployment/build.cjs", "multi/build.cjs"]:
             run("node", builder)
             run("node", builder, "--check")
         run("git", "diff", "--exit-code", "--quiet", "HEAD")
@@ -40,6 +40,7 @@ def prepare(sha, kind):
             "experiments/cloud_execution/test.cjs")
         run("python3", "-m", "unittest", "experiments.test_probes")
         run("python3", "deployment/automation/test_automation.py")
+        run("python3", "tests/browser_library.py")
         for path in FILES.values():
             run("python3", "tests/browser_profile.py", path)
         run("git", "diff", "--exit-code", "--quiet", "HEAD")

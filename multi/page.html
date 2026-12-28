@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7f8;color:#162f39;font:14px/1.48 system-ui,sans-serif;overflow-wrap:anywhere}
+header{background:#113845;color:white;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}header strong{font-size:17px}header small{color:#b8e5de;letter-spacing:1px}
+nav,.row{display:flex;flex-wrap:wrap;align-items:center;gap:7px}nav{padding:10px 18px;background:white;border-bottom:1px solid #dae4e8}
+button,.button{border:1px solid #bdd0d4;background:white;color:#154553;font:inherit;font-weight:600;cursor:pointer;padding:8px 12px;border-radius:9px;max-width:100%;white-space:normal}
+button:hover,.button:hover{background:#e3f2ee}.primary,button[aria-current=true]{background:#08685f;color:white;border-color:#08685f}.primary:hover{background:#064c48}.danger{color:#9d2921}
+button:disabled{opacity:.55;cursor:wait} :focus-visible{outline:3px solid #db841c;outline-offset:2px}
+main,#message{max-width:970px;margin:auto;padding:0 22px 14px}#message{padding-top:9px;padding-bottom:6px;color:#09564f}#message.error{color:#982214;background:#fff1e8}
+h1,h2,p{margin:0 0 10px}h1{font-size:24px;letter-spacing:-.6px}h2{font-size:17px}small,.hint{color:#506975}article,details,.panel{background:white;border:1px solid #d7e2e4;border-radius:13px;padding:16px;margin:10px 0;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:12px}.grid article{margin:0}
+label{display:block;min-width:0;font-weight:550}input,textarea,select{display:block;font:inherit;font-weight:400;width:100%;max-width:100%;border:1px solid #a9bfc5;border-radius:7px;padding:8px;background:#fff;color:inherit;margin:4px 0 8px}
+input[type=checkbox]{display:inline;width:auto;margin:5px 6px 5px 0}summary{cursor:pointer;font-weight:650}pre{white-space:pre-wrap;max-height:260px;overflow:auto;word-break:break-word}
+.tag{display:inline-block;background:#e0f2ed;color:#10594f;padding:3px 9px;border-radius:18px;font-size:12px;margin:2px}
+.warn{background:#fff4df;border-color:#edc78d}.drop{padding:22px;border:2px dashed #52958d;background:#edf9f5}
+progress{accent-color:#08685f;max-width:100%}footer{margin:14px 0}.grow{flex:1}hr{border:0;border-top:1px solid #e0e9eb;margin:15px 0}
+@media(max-width:520px){nav,header,main,#message{padding-left:12px;padding-right:12px}article,details,.panel{padding:11px}button{padding:8px}nav{gap:4px}h1{font-size:21px}}
+</style></head><body>
+<header><strong>Job Radar</strong><small>RÉSUMÉ LIBRARY</small><span class="grow"></span><span id="state">Opening…</span></header>
+<nav aria-label="Library steps"></nav><div id="message" role="status" aria-live="polite"></div><main></main>
+<script>/*APP*/</script></body></html>

@@ -120,6 +120,25 @@ class Tests(unittest.TestCase):
             self.assertIn(f, o.replacement(INITIAL, ARTIFACT, "pilot"))
         self.assertRaises(o.Stop, o.replacement, o.replacement(INITIAL, ARTIFACT, "pilot"), "", "full")
 
+    def test_multi_isolation_and_manifest(self):
+        source = (ROOT/o.FILES["multi"]).read_text()
+        config = dict(runtimeVersion="V8", oauthScopes=[
+            "https://www.googleapis.com/auth/"+k for k in ("spreadsheets.currentonly", "script.container.ui")])
+        def content(old="function myFunction() {}"):
+            return [dict(name="appsscript", type="JSON", source=o.json.dumps(config)),
+                    dict(name="Code", type="SERVER_JS", source=old)]
+        self.assertRaises(o.Stop, o.replacement, content(ARTIFACT), source, "multi")
+        self.assertRaises(o.Stop, o.replacement, content(source), ARTIFACT, "pilot")
+        self.assertRaises(o.Stop, o.validate_artifact, ARTIFACT.encode(), "multi")
+        self.assertIn(content()[0], o.replacement(content(), source, "multi"))
+        config["dependencies"] = dict(enabledAdvancedServices=[
+            dict(userSymbol="Drive", serviceId="drive", version="v3")])
+        self.assertRaises(o.Stop, o.replacement, content(), source, "multi")
+        config["oauthScopes"].append("https://www.googleapis.com/auth/drive.file")
+        self.assertIn(content()[0], o.replacement(content(), source, "multi"))
+        config["oauthScopes"].append("https://www.googleapis.com/auth/drive")
+        self.assertRaises(o.Stop, o.replacement, content(), source, "multi")
+
     def test_backup_before_approval_and_cancel(self):
         def reject(_):
             file = next(self.root.glob("*/backup.json"))
